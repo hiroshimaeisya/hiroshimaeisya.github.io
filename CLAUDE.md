@@ -16,7 +16,8 @@
 - Googleアナリティクス：`<head>` のコメント内 `G-XXXXXXXXXX` を測定IDに変えてコメントを外す
 
 ## デザイン
-- 配色：墨色 `--ink`／生成り `--paper` `--ivory`／金 `--gold`（`<style>` 冒頭の `:root`）。見出しは Shippori Mincho B1、英字は Cormorant Garamond。
+- 配色：墨色 `--ink`／生成り `--paper` `--ivory`／金 `--gold`（`<style>` 冒頭の `:root`）。見出しは Shippori Mincho B1、英字は Montserrat。
+- 配色の続き：英字ラベル・数字は Montserrat。クリエイター色を出しすぎず「信頼できる広報パートナー」の印象を優先する（派手な演出は入れない）。
 - 動き：`class="rv"` を付けるとスクロールでふわっと表示、`class="mask"` は画像の幕開き、見出しの `class="lines"` は1行ずつ表示。`prefers-reduced-motion` の人には動きを止める。
 
 ## 注意
