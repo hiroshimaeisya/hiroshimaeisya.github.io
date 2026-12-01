@@ -10,10 +10,14 @@
 ## よくある更新
 - 料金：`index.html` の `id="price"` セクション（月額プランは `class="plan"`、写真料金は `class="pg"` の中の `<dt>`項目 / `<dd>`金額）
 - 会社概要：`id="company"` の `<dl>`（`<dt>`項目名 / `<dd>`内容）
-- 実績カード追加：`id="cards"` の中の `<article class="card" data-c="video|photo|sns">` をコピーして書き換え
+- 実績カード追加：`id="cards"` の中の `<article class="card rv" data-c="video|photo|sns">` をコピーして書き換え
 - 実績動画追加：`class="videos"` の中の `<figure>` をコピー
 - ギャラリー写真：ページ下部 `<script>` の `row1` / `row2` 配列
 - Googleアナリティクス：`<head>` のコメント内 `G-XXXXXXXXXX` を測定IDに変えてコメントを外す
+
+## デザイン
+- 配色：墨色 `--ink`／生成り `--paper` `--ivory`／金 `--gold`（`<style>` 冒頭の `:root`）。見出しは Shippori Mincho B1、英字は Cormorant Garamond。
+- 動き：`class="rv"` を付けるとスクロールでふわっと表示、`class="mask"` は画像の幕開き、見出しの `class="lines"` は1行ずつ表示。`prefers-reduced-motion` の人には動きを止める。
 
 ## 注意
 - 写真・動画は今はSTUDIO（storage.googleapis.com）とGenspark（genspark.ai）に置いてあるものを読み込んでいる。STUDIOのプロジェクト「広島映写」や Genspark のファイルを消すと表示されなくなるので、元データを `assets/` に入れて差し替えるのが望ましい。
