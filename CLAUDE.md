@@ -8,7 +8,7 @@
 - `robots.txt` / `sitemap.xml` … 検索エンジン用（公開URLは https://hiroshimaeisya.github.io/ （GitHub Pages、mainブランチの直下を公開））
 
 ## よくある更新
-- 料金：`index.html` の `id="price"` セクション（月額プランは `class="plan"`、写真料金は `class="ptable"` の表の行 `<tr>`、個人向けは `details.personal` の中）
+- 料金：`index.html` の `id="price"` セクション（月額プランは `class="plan"`、写真料金は `class="pg"` の中の `<dt>`項目 / `<dd>`金額）
 - 会社概要：`id="company"` の `<dl>`（`<dt>`項目名 / `<dd>`内容）
 - 実績カード追加：`id="cards"` の中の `<article class="card" data-c="video|photo|sns">` をコピーして書き換え
 - 実績動画追加：`class="videos"` の中の `<figure>` をコピー

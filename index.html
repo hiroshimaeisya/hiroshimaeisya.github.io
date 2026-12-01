@@ -229,18 +229,16 @@ section.alt{background:var(--bg2)}
 @media(max-width:860px){.common{grid-template-columns:1fr 1fr}.common div{border-left:0;border-top:1px solid var(--line)}}
 .note{font-size:14px;color:var(--muted);margin-top:18px}
 .photo-wrap{margin-top:90px}
-.ptable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
-.ptable th,.ptable td{padding:18px 22px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}
-.ptable th{width:26%;color:var(--navy);font-weight:700;background:#fafbfc}
-.ptable td.y{width:24%;font-family:"Montserrat";font-weight:600;color:var(--navy);white-space:nowrap}
-.ptable td.y small{font-family:"Noto Sans JP";font-weight:400;color:var(--muted);font-size:12px}
-.ptable td.d{color:var(--muted);font-size:14px}
-@media(max-width:640px){.ptable,.ptable tbody,.ptable tr,.ptable th,.ptable td{display:block;width:100%!important}.ptable th{border-bottom:0;padding-bottom:4px;background:#fff}.ptable td{border-bottom:0;padding-top:0;padding-bottom:4px}.ptable td.d{padding-bottom:18px;border-bottom:1px solid var(--line)}}
-details.personal{margin-top:20px;background:#fff;border:1px solid var(--line)}
-details.personal summary{padding:18px 22px;cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between}
-details.personal summary::after{content:"＋";color:var(--accent)}
-details.personal[open] summary::after{content:"－"}
-details.personal .ptable{border:0;border-top:1px solid var(--line)}
+.pgroups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pg{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);padding:32px 28px}
+.pg h4{font-size:19px;margin:2px 0 18px}
+.pg dl{display:grid;grid-template-columns:1fr auto;gap:0}
+.pg dt,.pg dd{padding:14px 0;border-top:1px solid var(--line)}
+.pg dt{font-weight:700;color:var(--navy);font-size:15px}
+.pg dt small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pg dd{font-family:"Montserrat";font-weight:600;color:var(--navy);text-align:right;white-space:nowrap;padding-left:12px}
+.pg dd small{display:block;font-family:"Noto Sans JP";font-weight:400;color:var(--muted);font-size:12px}
+@media(max-width:960px){.pgroups{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
 
 /* flow */
 .flow ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);counter-reset:f;gap:0}
@@ -380,7 +378,7 @@ footer .copy{padding-top:24px;font-size:12px;opacity:.6;font-family:"Montserrat"
     <div class="sec-head fade"><div class="lb"><span class="num">02</span> <span class="en">Service</span></div><div><h2>事業内容</h2><p>企画から撮影・編集・SNS運用まで、一貫して対応します。</p></div></div>
     <div class="svc">
       <div class="fade"><span class="no">01</span><div><h3>映像制作</h3><p>企業PR映像、商品・店舗プロモーション、採用動画、イベント記録、YouTube番組の制作まで。企画から編集まで一貫対応。</p><div class="for"><span>企業PR</span><span>採用動画</span><span>イベント記録</span><span>YouTube</span></div></div></div>
-      <div class="fade"><span class="no">02</span><div><h3>写真撮影</h3><p>商品・料理・店舗撮影、ポートレート、ブライダル、イベント撮影。ブランドの世界観を表現する写真をお届けします。</p><div class="for"><span>商品・料理</span><span>店舗</span><span>ポートレート</span><span>イベント</span></div></div></div>
+      <div class="fade"><span class="no">02</span><div><h3>写真撮影</h3><p>商品・料理・店舗撮影、モデル・ポートレート、イベント撮影。ブランドの世界観を表現する写真をお届けします。</p><div class="for"><span>商品・料理</span><span>店舗</span><span>ポートレート</span><span>イベント</span></div></div></div>
       <div class="fade"><span class="no">03</span><div><h3>SNS運用支援</h3><p>投稿企画・撮影・縦型ショート動画の制作から、毎月の運用報告まで。SNSを継続して発信できる体制を作ります。</p><div class="for"><span>Instagram</span><span>TikTok</span><span>YouTube</span><span>月額プラン</span></div></div></div>
       <div class="fade"><span class="no">04</span><div><h3>デザイン</h3><p>サムネイル制作、ロゴデザイン、SNS投稿用グラフィックなど、映像・写真と合わせたビジュアル制作。</p><div class="for"><span>サムネイル</span><span>ロゴ</span><span>SNSグラフィック</span></div></div></div>
     </div>
@@ -491,23 +489,30 @@ footer .copy{padding-top:24px;font-size:12px;opacity:.6;font-family:"Montserrat"
 
     <div class="photo-wrap">
       <h3 class="sub-h fade">写真撮影料金 <small>Photography</small></h3>
-      <table class="ptable fade">
-        <tr><th>化粧品撮影</th><td class="y">¥6,000〜<small> / 1カット</small></td><td class="d">白背景・イメージカット・テクスチャ撮影に対応</td></tr>
-        <tr><th>飲料物撮影</th><td class="y">¥5,000〜<small> / 1カット</small></td><td class="d">カフェ・飲料メーカー向けの物撮り</td></tr>
-        <tr><th>鉱物撮影</th><td class="y">¥8,000〜<small> / 1カット</small></td><td class="d">反射・透明感を美しく表現</td></tr>
-        <tr><th>料理撮影</th><td class="y">¥25,000〜<small> / 2時間</small></td><td class="d">メニュー・SNS・広告用の撮影</td></tr>
-        <tr><th>モデル撮影</th><td class="y">¥30,000〜<small> / 2時間</small></td><td class="d">ファッション・広告・プロフィールなど幅広く対応</td></tr>
-        <tr><th>アート撮影</th><td class="y">¥20,000〜<small> / 1時間</small></td><td class="d">モデルを活用した商品撮影</td></tr>
-        <tr><th>ヘアスタイル撮影</th><td class="y">¥15,000〜<small> / 1スタイル</small></td><td class="d">カラー・カット・仕上がり撮影</td></tr>
-      </table>
-      <details class="personal fade">
-        <summary>個人のお客様向けの撮影</summary>
-        <table class="ptable">
-          <tr><th>子供写真</th><td class="y">¥20,000〜<small> / 1時間</small></td><td class="d">誕生日・七五三・家族写真</td></tr>
-          <tr><th>旅の同伴撮影</th><td class="y">¥30,000〜<small> / 半日</small></td><td class="d">登山・観光・記念日の同行</td></tr>
-          <tr><th>ブライダル撮影</th><td class="y">¥80,000〜<small> / 1日</small></td><td class="d">前撮り・挙式・披露宴記録撮影</td></tr>
-        </table>
-      </details>
+      <div class="pgroups">
+        <div class="pg fade">
+          <p class="en">Product</p><h4>商品撮影</h4>
+          <dl>
+            <dt>化粧品<small>白背景・イメージカット・テクスチャ</small></dt><dd>¥6,000〜<small> / 1カット</small></dd>
+            <dt>飲料<small>カフェ・飲料メーカー向けの物撮り</small></dt><dd>¥5,000〜<small> / 1カット</small></dd>
+            <dt>鉱物<small>反射・透明感を美しく表現</small></dt><dd>¥8,000〜<small> / 1カット</small></dd>
+          </dl>
+        </div>
+        <div class="pg fade">
+          <p class="en">Food</p><h4>料理撮影</h4>
+          <dl>
+            <dt>料理撮影<small>メニュー・SNS・広告用の撮影</small></dt><dd>¥25,000〜<small> / 2時間</small></dd>
+          </dl>
+        </div>
+        <div class="pg fade">
+          <p class="en">Model &amp; Style</p><h4>モデル・スタイル撮影</h4>
+          <dl>
+            <dt>モデル撮影<small>ファッション・広告・プロフィール</small></dt><dd>¥30,000〜<small> / 2時間</small></dd>
+            <dt>アート撮影<small>モデルを活用した商品撮影</small></dt><dd>¥20,000〜<small> / 1時間</small></dd>
+            <dt>ヘアスタイル撮影<small>カラー・カット・仕上がり</small></dt><dd>¥15,000〜<small> / 1スタイル</small></dd>
+          </dl>
+        </div>
+      </div>
     </div>
   </div>
 </section>
