@@ -348,15 +348,18 @@ section{padding:150px 0;position:relative}
 .cta .bg{position:absolute;inset:-15% 0;background:url("https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-7360x4912_v-frms_webp_5fb941e5-9881-4840-af1a-3875612b1014_middle.webp") center/cover;opacity:.35;will-change:transform}
 .cta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,17,25,.35),rgba(13,17,25,.9))}
 .cta .wrap{position:relative;z-index:1}
-/* sparkles */
-.sparkles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.sparkles i{position:absolute;width:var(--s);height:var(--s);background:radial-gradient(circle,#fff 0 12%,var(--gold-l) 22%,transparent 60%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:twinkle var(--d) ease-in-out var(--w) infinite;filter:drop-shadow(0 0 6px rgba(217,191,143,.9))}
-.sparkles i.dot{clip-path:none;border-radius:50%;width:calc(var(--s)/4);height:calc(var(--s)/4);background:var(--gold-l)}
-@keyframes twinkle{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}40%{opacity:1;transform:translate(calc(var(--x)*.4),-18px) scale(1) rotate(45deg)}70%{opacity:.8;transform:translate(calc(var(--x)*.7),-34px) scale(.8) rotate(90deg)}100%{opacity:0;transform:translate(var(--x),-60px) scale(.2) rotate(135deg)}}
-.sparkles b{position:absolute;top:-10%;width:1px;height:120%;background:linear-gradient(transparent,rgba(217,191,143,.5),transparent);opacity:.0;transform:rotate(25deg);animation:sweep 7s ease-in-out var(--w) infinite}
-@keyframes sweep{0%{left:-20%;opacity:0}15%{opacity:.9}45%{left:120%;opacity:0}100%{left:120%;opacity:0}}
+/* light (bokeh) */
+.sparkles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.sparkles i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,236,196,.95),rgba(217,191,143,.55) 35%,rgba(217,191,143,0) 70%);filter:blur(var(--bl));opacity:0;animation:drift var(--d) ease-in-out var(--w) infinite}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}25%{opacity:var(--o)}75%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--x),-80px)}}
+.sparkles b{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,230,180,.22) 50%,transparent 60%);animation:sheen 12s ease-in-out var(--w) infinite}
+@keyframes sheen{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
 .stats,.cta{position:relative}
-@media (prefers-reduced-motion:reduce){.sparkles{display:none}}
+.hero h1 em{text-shadow:0 0 18px rgba(217,191,143,.65),0 0 42px rgba(217,191,143,.35);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 26px rgba(255,226,170,.9),0 0 64px rgba(217,191,143,.5)}}
+.stats b{text-shadow:0 0 18px rgba(217,191,143,.45)}
+.btn-gold{box-shadow:0 0 24px rgba(217,191,143,.45)}.btn-gold:hover{box-shadow:0 0 36px rgba(217,191,143,.7)}
+@media (prefers-reduced-motion:reduce){.sparkles{display:none}.hero h1 em{animation:none}}
 
 .cta h2{font-size:clamp(26px,4vw,52px);margin:26px 0 24px;color:#fff;line-height:1.6}
 .cta p{color:rgba(255,255,255,.8);margin-bottom:50px}
@@ -795,8 +798,8 @@ $('#cform').addEventListener('submit',e=>{
 })();
 </script>
 <script>
-// sparkles
-document.querySelectorAll('.sparkles').forEach(box=>{const n=+box.dataset.n||20;for(let k=0;k<n;k++){const i=document.createElement('i');if(Math.random()<.35)i.className='dot';const sz=8+Math.random()*18;i.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${sz}px;--d:${2.4+Math.random()*3.2}s;--w:${-Math.random()*5}s;--x:${(Math.random()-.5)*60}px`;box.appendChild(i);}const l=document.createElement('b');l.style.setProperty('--w',(Math.random()*4)+'s');box.appendChild(l);});
+// light (bokeh)
+document.querySelectorAll('.sparkles').forEach(box=>{const n=Math.round((+box.dataset.n||20)/3);for(let k=0;k<n;k++){const i=document.createElement('i');const sz=60+Math.random()*180;i.style.cssText=`left:${Math.random()*100}%;top:${10+Math.random()*80}%;--s:${sz}px;--bl:${4+Math.random()*10}px;--o:${(.5+Math.random()*.4).toFixed(2)};--d:${14+Math.random()*12}s;--w:${-Math.random()*20}s;--x:${(Math.random()-.5)*120}px`;box.appendChild(i);}const l=document.createElement('b');l.style.setProperty('--w',(-Math.random()*8)+'s');box.appendChild(l);});
 </script>
 </body>
 </html>
