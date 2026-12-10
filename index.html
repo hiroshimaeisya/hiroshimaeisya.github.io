@@ -113,7 +113,10 @@ nav .btn{padding:10px 20px;font-size:13px}
 /* works */
 .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:60px}
 .videos figure{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
-.videos video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.videos video,.videos iframe{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:0;display:block}
+.videos figure{scroll-margin-top:90px}
+.videos figure:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.videos figcaption a{font-size:13px;color:var(--accent);text-decoration:none;display:inline-block;margin-top:6px}
 .videos figcaption{padding:16px 18px}
 .videos figcaption b{display:block;font-size:16px}
 .videos figcaption span{font-size:13px;color:var(--muted)}
@@ -142,6 +145,10 @@ nav .btn{padding:10px 20px;font-size:13px}
 .clients{margin-top:70px;text-align:center}
 .clients ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
 .clients li{border:1px solid var(--line);padding:10px 22px;border-radius:999px;font-size:14px;color:#ddd}
+.clients li:has(a){padding:0}
+.clients li a{display:block;padding:10px 22px;color:inherit;text-decoration:none;border-radius:999px;transition:.25s}
+.clients li a:hover{background:rgba(191,155,77,.15);color:#fff}
+.clients li a::after{content:" ▶";font-size:10px;color:var(--accent)}
 
 /* gallery */
 .gallery{padding-bottom:80px;overflow:hidden}
@@ -326,9 +333,11 @@ footer nav a{color:var(--muted);margin-left:20px;font-size:13px}
   <div class="wrap">
     <div class="sec-head fade"><p class="en">Works</p><h2>制作実績</h2><p>店舗・企業のPR映像から、SNS向けショート動画、商品撮影まで。</p></div>
     <div class="videos">
-      <figure class="fade"><video controls playsinline preload="metadata" src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-1920x1080_f985af36-733e-422d-9e6a-0bd7edf16ba2.mp4#t=0.01"></video><figcaption><b>パネテリエ 様</b><span>店舗PR映像 / ベーカリー</span></figcaption></figure>
-      <figure class="fade"><video controls playsinline preload="metadata" src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-1920x1080_1defdc26-0546-49b0-853f-1c2c66ddace0.mp4#t=0.01"></video><figcaption><b>MAINING 様</b><span>プロモーション映像 / フィットネス</span></figcaption></figure>
-      <figure class="fade"><video controls playsinline preload="metadata" src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-1920x1080_71814c1d-d59f-4ec2-a1a3-205933df6fea.mp4#t=0.01"></video><figcaption><b>餃子家 龍 様</b><span>店舗PR映像 / 飲食店</span></figcaption></figure>
+      <figure class="fade" id="w-rasta"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/c1Hg5ubmuDw" title="お好み焼き 楽素太（ラスタ） 様" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><b>お好み焼き 楽素太（ラスタ） 様</b><span>YouTube番組の企画・撮影・編集・運用</span><br><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">YouTubeチャンネルを見る →</a></figcaption></figure>
+      <figure class="fade" id="w-yayoi"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/lC-HEGYkWDQ" title="株式会社ウエカド 様（弥生チャンネル）" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><b>株式会社ウエカド 様（弥生チャンネル）</b><span>YouTubeチャンネルの立ち上げ・撮影・編集・運用</span><br><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">YouTubeチャンネルを見る →</a></figcaption></figure>
+      <figure class="fade" id="w-lumbini"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Pjeu4CWf4v8" title="学校法人放光学園 中野ルンビニ幼稚園 様" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><b>学校法人放光学園 中野ルンビニ幼稚園 様</b><span>行事映像の撮影・編集・YouTube運用</span><br><a href="https://www.youtube.com/@lumbinikindergartennakano624" target="_blank" rel="noopener">YouTubeチャンネルを見る →</a></figcaption></figure>
+      <figure class="fade" id="w-fdk"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/t-nSRjJw2Sg" title="FDK 様（F.D.K.チャンネル）" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><b>FDK 様（F.D.K.チャンネル）</b><span>YouTube番組の編集</span><br><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">YouTubeチャンネルを見る →</a></figcaption></figure>
+      <figure class="fade" id="w-panetterie"><video controls playsinline preload="metadata" src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-1920x1080_f985af36-733e-422d-9e6a-0bd7edf16ba2.mp4#t=0.01"></video><figcaption><b>パネテリエ 様</b><span>店舗PR映像 / ベーカリー</span></figcaption></figure>
     </div>
 
     <div class="filters" id="filters">
@@ -336,10 +345,6 @@ footer nav a{color:var(--muted);margin-left:20px;font-size:13px}
     </div>
     <div class="cards" id="cards">
       <article class="card fade" data-c="video"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/MDeRNMq4" alt="パネテリエ様 店舗PR映像"></div><div class="tx"><span class="cat">VIDEO</span><h3>パネテリエ 様</h3><span class="sub">店舗PR映像 / ベーカリー</span><p>人気ベーカリー店のプロモーション映像。店舗の魅力と商品の美味しさを映像で訴求。</p></div></article>
-      <article class="card fade" data-c="video"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/zqBcW4Zz" alt="MAINING様 プロモーション映像"></div><div class="tx"><span class="cat">VIDEO</span><h3>MAINING 様</h3><span class="sub">プロモーション映像 / フィットネス</span><p>フィットネス関連のプロモーション映像制作。モデル撮影を含むブランディング映像。</p></div></article>
-      <article class="card fade" data-c="video"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/dVWVFpVV" alt="餃子家龍様 PR映像"></div><div class="tx"><span class="cat">VIDEO</span><h3>餃子家 龍 様</h3><span class="sub">店舗PR映像 / 飲食店</span><p>餃子専門店のプロモーション映像。店舗の魅力と餃子の買い方・焼き方をわかりやすく紹介。</p></div></article>
-      <article class="card fade" data-c="sns"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/uNcPR9j9" alt="餃子家龍様 縦動画" style="object-position:center 30%"></div><div class="tx"><span class="cat">SNS</span><h3>餃子家 龍 様 縦動画</h3><span class="sub">SNS縦型動画 / 飲食</span><p>餃子の買い方をSNS向け縦型フォーマットで紹介。スマートフォン視聴に最適化。</p></div></article>
-      <article class="card fade" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/Jy5wpnnq" alt="NEXT BODY様 トレーニングジム撮影"></div><div class="tx"><span class="cat">PHOTO</span><h3>NEXT BODY 様</h3><span class="sub">店舗撮影 / トレーニングジム</span><p>パーソナルトレーニングジムの店舗撮影。トレーナーとお客様の自然な笑顔を捉えたビジュアル。</p></div></article>
       <article class="card fade" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/uS7I8AJ8" alt="スニーカーブランド商品撮影"></div><div class="tx"><span class="cat">PHOTO</span><h3>スニーカーブランド</h3><span class="sub">商品撮影 / ファッション</span><p>モデルを起用した着用シーンを含むスタイリング撮影。</p></div></article>
       <article class="card fade" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/IK4jCna3" alt="サッカークラブ プロモーション撮影" style="object-position:center 25%"></div><div class="tx"><span class="cat">PHOTO</span><h3>サッカークラブ プロモーション</h3><span class="sub">スポーツ撮影 / プロモーション</span><p>Jリーグクラブのプロモーション撮影。ユニフォーム着用によるファン向けビジュアル制作。</p></div></article>
       <article class="card fade" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/cgaE26sT" alt="ポートレート撮影"></div><div class="tx"><span class="cat">PHOTO</span><h3>ポートレート撮影</h3><span class="sub">ポートレート / アーティスト</span><p>アーティスト・モデルのポートレート撮影。光と影を活かした印象的なビジュアル表現。</p></div></article>
@@ -358,8 +363,8 @@ footer nav a{color:var(--muted);margin-left:20px;font-size:13px}
       <div class="fade"><b>20万回</b><h3>SNS動画コンテンツ</h3><p>SNS動画の企画・撮影・編集を一貫して担当し、20万回再生を達成。</p></div>
     </div>
     <div class="clients fade">
-      <p class="en">Clients</p>
-      <ul><li>学校法人放光学園 中野ルンビニ幼稚園 様</li><li>株式会社ウエカド 様</li><li>FDK 様</li></ul>
+      <p class="en">Clients</p><h3 style="margin-top:6px;font-size:22px">取引実績</h3>
+      <ul><li>高木デルタ化工株式会社 様</li><li><a href="#w-lumbini">学校法人放光学園 中野ルンビニ幼稚園 様</a></li><li><a href="#w-yayoi">株式会社ウエカド 様</a></li><li><a href="#w-rasta">お好み焼き 楽素太（ラスタ） 様</a></li><li><a href="#w-fdk">FDK 様</a></li></ul>
     </div>
   </div>
 </section>
