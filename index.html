@@ -177,14 +177,14 @@ section{padding:150px 0;position:relative}
 
 /* ===== stats ===== */
 .stats{padding:0;border-top:1px solid var(--line-d)}
-.stats .grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats .grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .stats .grid>div{padding:60px 28px;border-left:1px solid var(--line-d);text-align:center}
 .stats .grid>div:first-child{border-left:0}
 .stats b{display:block;font-family:var(--en);font-weight:500;font-size:clamp(40px,4.4vw,60px);line-height:1;color:#fff}
 .stats b small{font-family:var(--serif);font-size:16px;margin-left:6px;color:var(--gold-l)}
 .stats b .pre{font-family:var(--serif);font-size:18px;margin-right:4px;color:var(--gold-l)}
 .stats .grid>div>span{display:block;font-size:12px;color:#a8a59e;margin-top:16px;letter-spacing:.14em}
-@media(max-width:800px){.stats .grid{grid-template-columns:1fr 1fr}.stats .grid>div:nth-child(3){border-left:0}.stats .grid>div:nth-child(n+3){border-top:1px solid var(--line-d)}.stats .grid>div{padding:44px 12px}}
+@media(max-width:800px){.stats .grid{grid-template-columns:1fr}.stats .grid>div{border-left:0;border-top:1px solid var(--line-d);padding:40px 20px}.stats .grid>div:first-child{border-top:0}}
 
 /* ===== strength ===== */
 .str{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
@@ -210,9 +210,12 @@ section{padding:150px 0;position:relative}
 @media(max-width:860px){.svc li{grid-template-columns:1fr;gap:10px}.svc li:hover{padding-left:0}}
 
 /* ===== works ===== */
-.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:100px}
+.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-bottom:100px}
 .videos .mask{aspect-ratio:16/9;background:#000}
-.videos video{width:100%;height:100%;object-fit:cover}
+.videos video,.videos iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.videos figure{scroll-margin-top:100px}
+.videos figcaption a{font-size:12px;color:var(--gold);text-decoration:none;width:100%}
+.mask iframe{transform:scale(1.25);transition:transform 2.2s var(--ease)}.mask.in iframe{transform:scale(1)}
 .videos figcaption{padding:18px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px}
 .videos b{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink)}
 .videos span{font-size:12px;color:var(--muted)}
@@ -248,7 +251,12 @@ section{padding:150px 0;position:relative}
 .clients h3{font-size:22px;margin:8px 0 40px;color:var(--ink)}
 .clients ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:0}
 .clients li{font-family:var(--serif);font-size:clamp(16px,1.7vw,21px);font-weight:600;color:var(--ink);padding:10px 34px;position:relative}
-.clients li+li::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+.clients ul{gap:14px!important}
+.clients li{padding:0!important}
+.clients li a{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;transition:.3s;font-size:clamp(14px,1.4vw,17px)}
+.clients li a::after{content:"↗";color:var(--gold);font-size:13px}
+.clients li a:hover{background:var(--gold);color:#fff}.clients li a:hover::after{color:#fff}
+.clients .note{font-size:12px;color:var(--muted);margin-top:18px}
 
 /* ===== gallery ===== */
 .gallery{padding:130px 0;overflow:hidden}
@@ -340,6 +348,16 @@ section{padding:150px 0;position:relative}
 .cta .bg{position:absolute;inset:-15% 0;background:url("https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-7360x4912_v-frms_webp_5fb941e5-9881-4840-af1a-3875612b1014_middle.webp") center/cover;opacity:.35;will-change:transform}
 .cta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,17,25,.35),rgba(13,17,25,.9))}
 .cta .wrap{position:relative;z-index:1}
+/* sparkles */
+.sparkles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.sparkles i{position:absolute;width:var(--s);height:var(--s);background:radial-gradient(circle,#fff 0 12%,var(--gold-l) 22%,transparent 60%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:twinkle var(--d) ease-in-out var(--w) infinite;filter:drop-shadow(0 0 6px rgba(217,191,143,.9))}
+.sparkles i.dot{clip-path:none;border-radius:50%;width:calc(var(--s)/4);height:calc(var(--s)/4);background:var(--gold-l)}
+@keyframes twinkle{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}40%{opacity:1;transform:translate(calc(var(--x)*.4),-18px) scale(1) rotate(45deg)}70%{opacity:.8;transform:translate(calc(var(--x)*.7),-34px) scale(.8) rotate(90deg)}100%{opacity:0;transform:translate(var(--x),-60px) scale(.2) rotate(135deg)}}
+.sparkles b{position:absolute;top:-10%;width:1px;height:120%;background:linear-gradient(transparent,rgba(217,191,143,.5),transparent);opacity:.0;transform:rotate(25deg);animation:sweep 7s ease-in-out var(--w) infinite}
+@keyframes sweep{0%{left:-20%;opacity:0}15%{opacity:.9}45%{left:120%;opacity:0}100%{left:120%;opacity:0}}
+.stats,.cta{position:relative}
+@media (prefers-reduced-motion:reduce){.sparkles{display:none}}
+
 .cta h2{font-size:clamp(26px,4vw,52px);margin:26px 0 24px;color:#fff;line-height:1.6}
 .cta p{color:rgba(255,255,255,.8);margin-bottom:50px}
 .cta .ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
@@ -398,6 +416,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
         <li><a href="#works">制作実績</a></li>
         <li><a href="#price">料金</a></li>
         <li><a href="#company">会社概要</a></li>
+        <li><a class="btn" href="https://hiroshimaeisya-dl.pages.dev/" target="_blank" rel="noopener">🔒 ご契約者様専用</a></li>
         <li><a class="btn btn-gold" href="#contact">無料相談</a></li>
       </ul>
     </nav>
@@ -408,6 +427,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 
 <!-- HERO -->
 <section class="hero" id="hero">
+  <div class="sparkles" data-n="34" aria-hidden="true"></div>
   <div class="bg" data-speed=".25">
     <img src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-2992x2000_v-frms_webp_c3cef9ea-e3aa-48f4-a8e6-e1cfcc623c99_middle.webp" alt="">
     <video autoplay muted loop playsinline preload="metadata" poster="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-2992x2000_v-frms_webp_c3cef9ea-e3aa-48f4-a8e6-e1cfcc623c99_middle.webp">
@@ -477,11 +497,11 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 
 <!-- STATS -->
 <div class="stats dark">
+  <div class="sparkles" data-n="14" aria-hidden="true"></div>
   <div class="wrap grid">
-    <div class="rv"><b><span class="pre">約</span><span class="cnt" data-to="17">0</span><small>年</small></b><span>映像・写真の記録業務</span></div>
+    <div class="rv"><b><span class="pre">約</span><span class="cnt" data-to="18">0</span><small>年</small></b><span>映像・写真の記録業務</span></div>
     <div class="rv d1"><b><span class="cnt" data-to="20">0</span><small>万回</small></b><span>SNS動画の最高再生回数</span></div>
     <div class="rv d2"><b><span class="cnt" data-to="50">0</span><small>件以上</small></b><span>制作実績</span></div>
-    <div class="rv d3"><b><span class="cnt" data-to="10">0</span><small>社以上</small></b><span>お取引先</span></div>
   </div>
 </div>
 
@@ -490,20 +510,16 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
   <div class="wrap">
     <div class="sh"><span class="en rv">Works</span><h2 class="rv">制作実績</h2><p class="rv">店舗・企業のPR映像から、SNS向けショート動画、商品撮影まで。</p></div>
     <div class="videos">
-      <figure class="rv"><div class="mask"><video controls playsinline preload="metadata" src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-1920x1080_f985af36-733e-422d-9e6a-0bd7edf16ba2.mp4#t=0.01"></video></div><figcaption><b>パネテリエ 様</b><span>店舗PR映像 / ベーカリー</span></figcaption></figure>
-      <figure class="rv d1"><div class="mask"><video controls playsinline preload="metadata" src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-1920x1080_1defdc26-0546-49b0-853f-1c2c66ddace0.mp4#t=0.01"></video></div><figcaption><b>MAINING 様</b><span>プロモーション映像 / フィットネス</span></figcaption></figure>
-      <figure class="rv d2"><div class="mask"><video controls playsinline preload="metadata" src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-1920x1080_71814c1d-d59f-4ec2-a1a3-205933df6fea.mp4#t=0.01"></video></div><figcaption><b>餃子家 龍 様</b><span>店舗PR映像 / 飲食店</span></figcaption></figure>
+      <figure class="rv" id="w-rasta"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/c1Hg5ubmuDw" title="お好み焼き 楽素太（ラスタ） 様" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>お好み焼き 楽素太（ラスタ） 様</b><span>YouTube番組の企画・撮影・編集・運用</span><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv d1" id="w-yayoi"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/lC-HEGYkWDQ" title="株式会社ウエカド 様（弥生チャンネル）" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>株式会社ウエカド 様（弥生チャンネル）</b><span>YouTubeチャンネルの立ち上げ・撮影・編集・運用</span><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv d2" id="w-lumbini"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Pjeu4CWf4v8" title="学校法人放光学園 中野ルンビニ幼稚園 様" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>学校法人放光学園 中野ルンビニ幼稚園 様</b><span>行事映像の撮影・編集・YouTube運用</span><a href="https://www.youtube.com/@lumbinikindergartennakano624" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv d3" id="w-fdk"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/t-nSRjJw2Sg" title="FDK 様（F.D.K.チャンネル）" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>FDK 様（F.D.K.チャンネル）</b><span>YouTube番組の編集</span><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
     </div>
 
     <div class="filters" id="filters">
       <button class="on" data-f="all">All</button><button data-f="video">Video</button><button data-f="photo">Photo</button><button data-f="sns">Social</button>
     </div>
     <div class="cards" id="cards">
-      <article class="card rv" data-c="video"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/MDeRNMq4" alt="パネテリエ様 店舗PR映像"></div><div class="tx"><span class="cat">Video</span><h3>パネテリエ 様</h3><span class="sub">店舗PR映像 / ベーカリー</span><p>人気ベーカリー店のプロモーション映像。店舗の魅力と商品の美味しさを映像で訴求。</p></div></article>
-      <article class="card rv" data-c="video"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/zqBcW4Zz" alt="MAINING様 プロモーション映像"></div><div class="tx"><span class="cat">Video</span><h3>MAINING 様</h3><span class="sub">プロモーション映像 / フィットネス</span><p>フィットネス関連のプロモーション映像制作。モデル撮影を含むブランディング映像。</p></div></article>
-      <article class="card rv" data-c="video"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/dVWVFpVV" alt="餃子家龍様 PR映像"></div><div class="tx"><span class="cat">Video</span><h3>餃子家 龍 様</h3><span class="sub">店舗PR映像 / 飲食店</span><p>餃子専門店のプロモーション映像。店舗の魅力と餃子の買い方・焼き方をわかりやすく紹介。</p></div></article>
-      <article class="card rv" data-c="sns"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/uNcPR9j9" alt="餃子家龍様 縦動画" style="object-position:center 30%"></div><div class="tx"><span class="cat">Social</span><h3>餃子家 龍 様 縦動画</h3><span class="sub">SNS縦型動画 / 飲食</span><p>餃子の買い方をSNS向け縦型フォーマットで紹介。スマートフォン視聴に最適化。</p></div></article>
-      <article class="card rv" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/Jy5wpnnq" alt="NEXT BODY様 トレーニングジム撮影"></div><div class="tx"><span class="cat">Photo</span><h3>NEXT BODY 様</h3><span class="sub">店舗撮影 / トレーニングジム</span><p>パーソナルトレーニングジムの店舗撮影。トレーナーとお客様の自然な笑顔を捉えたビジュアル。</p></div></article>
       <article class="card rv" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/uS7I8AJ8" alt="スニーカーブランド商品撮影"></div><div class="tx"><span class="cat">Photo</span><h3>スニーカーブランド</h3><span class="sub">商品撮影 / ファッション</span><p>モデルを起用した着用シーンを含むスタイリング撮影。</p></div></article>
       <article class="card rv" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/IK4jCna3" alt="サッカークラブ プロモーション撮影" style="object-position:center 25%"></div><div class="tx"><span class="cat">Photo</span><h3>サッカークラブ プロモーション</h3><span class="sub">スポーツ撮影 / プロモーション</span><p>Jリーグクラブのプロモーション撮影。ユニフォーム着用によるファン向けビジュアル制作。</p></div></article>
       <article class="card rv" data-c="photo"><div class="im"><img loading="lazy" src="https://www.genspark.ai/api/files/s/cgaE26sT" alt="ポートレート撮影"></div><div class="tx"><span class="cat">Photo</span><h3>ポートレート撮影</h3><span class="sub">ポートレート / アーティスト</span><p>アーティスト・モデルのポートレート撮影。光と影を活かした印象的なビジュアル表現。</p></div></article>
@@ -531,8 +547,9 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
     </div>
     <div class="clients rv">
       <p class="en">Clients</p>
-      <h3>主なお取引先</h3>
-      <ul><li>MAINING 様</li><li>パネテリエ 様</li><li>FDK 様</li><li>広島アクターズスクール 様</li><li>餃子家 龍 様</li><li>NEXT BODY 様</li></ul>
+      <h3>取引実績</h3>
+      <ul><li><a href="https://www.takakidelta.co.jp/" target="_blank" rel="noopener">高木デルタ化工株式会社 様</a></li><li><a href="https://www.youtube.com/@lumbinikindergartennakano624" target="_blank" rel="noopener">学校法人放光学園 中野ルンビニ幼稚園 様</a></li><li><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">株式会社ウエカド 様</a></li><li><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">お好み焼き 楽素太（ラスタ） 様</a></li><li><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">FDK 様</a></li></ul>
+      <p class="note">押すと各社のYouTubeチャンネル・ホームページが開きます</p>
     </div>
   </div>
 </section>
@@ -640,7 +657,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
     <div>
       <p class="en rv">Our Name</p>
       <h2 class="lines rv">光で照らし、魅力を映し、<br>必要な人に届ける。</h2>
-      <p class="rv">広島映写という社名は、代表の本田が約17年間にわたり映像・写真の記録業務に携わってきた経験と、「情報を正しく伝え、価値を見える形にする」という広報の本質を表す言葉として名付けました。</p>
+      <p class="rv">広島映写という社名は、代表の本田が約18年間にわたり映像・写真の記録業務に携わってきた経験と、「情報を正しく伝え、価値を見える形にする」という広報の本質を表す言葉として名付けました。</p>
       <p class="quote rv">“映写”は単なる撮影ではなく、<br>光で照らし、魅力を映し、<br>必要な人に届ける行為を意味します。</p>
       <p class="rv">ブランディング、採用広報、記録映像、イベント撮影など、目的に応じた表現をご提案。丁寧なヒアリングと確かな技術で、「伝わる」広報コンテンツを制作します。</p>
     </div>
@@ -657,7 +674,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
       <dt>所在地</dt><dd>広島県広島市安芸区</dd>
       <dt>創業</dt><dd>2026年</dd>
       <dt>事業内容</dt><dd>映像制作（企業PR・採用・イベント記録・YouTube）<br>写真撮影（商品・料理・店舗・モデル・イベント）<br>SNS運用支援<br>デザイン（サムネイル・ロゴ・SNSグラフィック）</dd>
-      <dt>資格</dt><dd>全省庁統一資格</dd>
+      <dt>資格</dt><dd>全省庁統一資格 取得<br>広島県 物品・委託役務競争入札参加資格 取得<br>（官公庁案件に対応）</dd>
       <dt>対応エリア</dt><dd>広島市内（交通費無料）／市外も対応（交通費実費）</dd>
       <dt>お問い合わせ</dt><dd><a href="mailto:hiroshimaeisya@gmail.com">hiroshimaeisya@gmail.com</a><br>Instagram <a href="https://www.instagram.com/hiroshimaeisha/" target="_blank" rel="noopener">@hiroshimaeisha</a></dd>
     </dl>
@@ -666,6 +683,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 
 <!-- CTA -->
 <section class="cta">
+  <div class="sparkles" data-n="18" aria-hidden="true"></div>
   <div class="bg" data-speed=".2"></div>
   <div class="wrap">
     <p class="en rv">Let's talk</p>
@@ -715,6 +733,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
         <a href="#service">事業内容</a><a href="#contact">お問い合わせ</a>
         <a href="#works">制作実績</a><a href="https://www.instagram.com/hiroshimaeisha/" target="_blank" rel="noopener">Instagram</a>
         <a href="#profile">代表メッセージ</a><a href="privacy.html">プライバシーポリシー・特定商取引法</a>
+        <a href="https://hiroshimaeisya-dl.pages.dev/" target="_blank" rel="noopener">🔒 ご契約者様専用</a>
       </nav>
     </div>
     <p class="copy"><span>© 2026 Hiroshima Eisha. All Rights Reserved.</span><a class="totop" href="#top">Back to top ↑</a></p>
@@ -774,6 +793,10 @@ $('#cform').addEventListener('submit',e=>{
   location.href='mailto:hiroshimaeisya@gmail.com?subject='+encodeURIComponent('【HPから】'+d.get('type')+'（'+d.get('name')+'様）')+'&body='+encodeURIComponent(body);
 });
 })();
+</script>
+<script>
+// sparkles
+document.querySelectorAll('.sparkles').forEach(box=>{const n=+box.dataset.n||20;for(let k=0;k<n;k++){const i=document.createElement('i');if(Math.random()<.35)i.className='dot';const sz=8+Math.random()*18;i.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${sz}px;--d:${2.4+Math.random()*3.2}s;--w:${-Math.random()*5}s;--x:${(Math.random()-.5)*60}px`;box.appendChild(i);}const l=document.createElement('b');l.style.setProperty('--w',(Math.random()*4)+'s');box.appendChild(l);});
 </script>
 </body>
 </html>
