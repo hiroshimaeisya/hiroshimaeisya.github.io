@@ -348,18 +348,12 @@ section{padding:150px 0;position:relative}
 .cta .bg{position:absolute;inset:-15% 0;background:url("https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-7360x4912_v-frms_webp_5fb941e5-9881-4840-af1a-3875612b1014_middle.webp") center/cover;opacity:.35;will-change:transform}
 .cta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,17,25,.35),rgba(13,17,25,.9))}
 .cta .wrap{position:relative;z-index:1}
-/* light (bokeh) */
-.sparkles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
-.sparkles i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,236,196,.95),rgba(217,191,143,.55) 35%,rgba(217,191,143,0) 70%);filter:blur(var(--bl));opacity:0;animation:drift var(--d) ease-in-out var(--w) infinite}
-@keyframes drift{0%{opacity:0;transform:translate(0,0)}25%{opacity:var(--o)}75%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--x),-80px)}}
-.sparkles b{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,230,180,.22) 50%,transparent 60%);animation:sheen 12s ease-in-out var(--w) infinite}
-@keyframes sheen{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
 .stats,.cta{position:relative}
 .hero h1 em{text-shadow:0 0 18px rgba(217,191,143,.65),0 0 42px rgba(217,191,143,.35);animation:glow 4s ease-in-out infinite}
 @keyframes glow{50%{text-shadow:0 0 26px rgba(255,226,170,.9),0 0 64px rgba(217,191,143,.5)}}
 .stats b{text-shadow:0 0 18px rgba(217,191,143,.45)}
 .btn-gold{box-shadow:0 0 24px rgba(217,191,143,.45)}.btn-gold:hover{box-shadow:0 0 36px rgba(217,191,143,.7)}
-@media (prefers-reduced-motion:reduce){.sparkles{display:none}.hero h1 em{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
 
 .cta h2{font-size:clamp(26px,4vw,52px);margin:26px 0 24px;color:#fff;line-height:1.6}
 .cta p{color:rgba(255,255,255,.8);margin-bottom:50px}
@@ -409,7 +403,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 
 <header id="hd">
   <div class="wrap hd">
-    <a class="logo" href="#top" aria-label="広島映写 トップへ"><img src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-5867x1083_v-frms_webp_7b15d374-967e-4dbf-a185-cd81a8edbaaa_middle.webp" alt="広島映写 HIROSHIMA EISHA"></a>
+    <a class="logo" href="#top" aria-label="広島映写 トップへ"><img src="assets/logo.webp" alt="広島映写 HIROSHIMA EISHA"></a>
     <button class="menu-btn" id="menuBtn" aria-label="メニュー"><span></span><span></span></button>
     <nav id="nav">
       <ul>
@@ -430,7 +424,6 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="sparkles" data-n="34" aria-hidden="true"></div>
   <div class="bg" data-speed=".25">
     <img src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-2992x2000_v-frms_webp_c3cef9ea-e3aa-48f4-a8e6-e1cfcc623c99_middle.webp" alt="">
     <video autoplay muted loop playsinline preload="metadata" poster="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-2992x2000_v-frms_webp_c3cef9ea-e3aa-48f4-a8e6-e1cfcc623c99_middle.webp">
@@ -500,7 +493,6 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 
 <!-- STATS -->
 <div class="stats dark">
-  <div class="sparkles" data-n="14" aria-hidden="true"></div>
   <div class="wrap grid">
     <div class="rv"><b><span class="pre">約</span><span class="cnt" data-to="18">0</span><small>年</small></b><span>映像・写真の記録業務</span></div>
     <div class="rv d1"><b><span class="cnt" data-to="20">0</span><small>万回</small></b><span>SNS動画の最高再生回数</span></div>
@@ -686,7 +678,6 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 
 <!-- CTA -->
 <section class="cta">
-  <div class="sparkles" data-n="18" aria-hidden="true"></div>
   <div class="bg" data-speed=".2"></div>
   <div class="wrap">
     <p class="en rv">Let's talk</p>
@@ -727,7 +718,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
   <div class="wrap">
     <div class="row">
       <div>
-        <a class="logo" href="#top"><img src="https://storage.googleapis.com/studio-design-asset-files/projects/EXawpXAZWD/s-5867x1083_v-frms_webp_7b15d374-967e-4dbf-a185-cd81a8edbaaa_middle.webp" alt="広島映写"></a>
+        <a class="logo" href="#top"><img src="assets/logo.webp" alt="広島映写"></a>
         <p class="addr">広島映写｜映像制作・写真撮影・SNS運用支援<br>広島県広島市安芸区</p>
       </div>
       <nav class="fnav">
@@ -798,8 +789,6 @@ $('#cform').addEventListener('submit',e=>{
 })();
 </script>
 <script>
-// light (bokeh)
-document.querySelectorAll('.sparkles').forEach(box=>{const n=Math.round((+box.dataset.n||20)/3);for(let k=0;k<n;k++){const i=document.createElement('i');const sz=60+Math.random()*180;i.style.cssText=`left:${Math.random()*100}%;top:${10+Math.random()*80}%;--s:${sz}px;--bl:${4+Math.random()*10}px;--o:${(.5+Math.random()*.4).toFixed(2)};--d:${14+Math.random()*12}s;--w:${-Math.random()*20}s;--x:${(Math.random()-.5)*120}px`;box.appendChild(i);}const l=document.createElement('b');l.style.setProperty('--w',(-Math.random()*8)+'s');box.appendChild(l);});
 </script>
 </body>
 </html>
