@@ -364,6 +364,16 @@ section{padding:150px 0;position:relative}
 .stats b{text-shadow:0 0 18px rgba(217,191,143,.45)}
 .btn-gold{box-shadow:0 0 24px rgba(217,191,143,.45)}.btn-gold:hover{box-shadow:0 0 36px rgba(217,191,143,.7)}
 @media (prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+
+/* パソコン：トップのボタンはマウスの位置に光が当たる */
+@media (hover:hover){
+  .hero .ctas .btn::before{display:none}
+  .hero .ctas .btn{transition:box-shadow .4s,border-color .4s,color .4s}
+  .hero .ctas .btn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(255,226,170,.55),rgba(217,191,143,.18) 45%,transparent 70%)}
+  .hero .ctas .btn:hover::after{opacity:1}
+  .hero .ctas .btn:hover{color:#fff;border-color:var(--gold-l);box-shadow:0 0 28px rgba(217,191,143,.55),inset 0 0 18px rgba(217,191,143,.25)}
+  .hero .ctas .btn-gold:hover{box-shadow:0 0 40px rgba(217,191,143,.8)}
+}
 /* スマホ（タッチ操作）では、マウスを乗せたときの色変化を出さず、押した瞬間だけ軽く沈む動きにする */
 @media (hover:none){
   .btn:hover::before{transform:scaleX(0)}
@@ -820,6 +830,9 @@ $('#cform').addEventListener('submit',e=>{
 </script>
 <script>
 document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; web-share';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);}));
+</script>
+<script>
+document.querySelectorAll('.hero .ctas .btn').forEach(b=>b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px');}));
 </script>
 </body>
 </html>
