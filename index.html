@@ -277,7 +277,7 @@ section{padding:150px 0;position:relative}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ===== profile ===== */
-.profile .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;align-items:center}
+.profile .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;align-items:start}
 .profile .mask{aspect-ratio:4/5}
 .profile .mask img{width:100%;height:100%;object-fit:cover}
 .profile .big{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);line-height:1.8;color:var(--ink);font-weight:600;margin:24px 0 36px}
@@ -467,6 +467,20 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 @media(max-width:980px){.plan .was[aria-hidden],.plan .until[aria-hidden]{display:none}}
 .plan .until{font-size:12px;line-height:1.7;color:var(--muted);margin-top:8px}
 .plan.pop .until{color:#a8a59e}
+.pf-photos{position:relative;padding-bottom:60px}
+.pf-sub{position:absolute;right:-40px;bottom:0;width:46%;margin:0;background:#fff;padding:8px 8px 6px;box-shadow:0 18px 40px rgba(13,17,25,.18)}
+.pf-sub img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pf-sub figcaption{font-size:11px;letter-spacing:.14em;color:var(--muted);text-align:center;padding-top:6px}
+.profile .career{margin-top:46px;padding:30px 30px 26px;background:var(--ink);color:#e9e5dc;border-top:3px solid var(--gold)}
+.profile .career .en{font-family:var(--en);font-size:10px;font-weight:600;letter-spacing:.3em;color:var(--gold-l);text-transform:uppercase;margin:0}
+.profile .career h3{font-family:var(--serif);font-size:20px;color:#fff;margin:4px 0 18px}
+.profile .career figure{margin:0 0 18px}
+.profile .career img{display:block;width:100%;height:auto}
+.profile .career ul{list-style:none;margin:0;padding:0}
+.profile .career li{font-size:13.5px;line-height:1.9;color:#cfcac0;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.profile .career li b{color:var(--gold-l);font-weight:600}
+.profile .career .cap{font-size:11.5px;color:#8f8b83;margin:12px 0 0}
+@media(max-width:900px){.pf-sub{right:-8px;width:44%}}
 </style>
 </head>
 <body>
@@ -717,13 +731,26 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 <!-- PROFILE -->
 <section class="profile" id="profile">
   <div class="wrap grid">
-    <div class="mask"><img loading="lazy" src="assets/img/gs-FRHqxfLz.jpg" alt="広島映写 代表 本田雅也"></div>
+    <div class="pf-photos">
+      <div class="mask"><img loading="lazy" src="assets/img/profile-honda.jpg" alt="広島映写 代表 本田雅也"></div>
+      <figure class="pf-sub rv"><img loading="lazy" src="assets/img/profile-shooting.jpg" alt="撮影中の代表 本田雅也"><figcaption>撮影の現場で</figcaption></figure>
+    </div>
     <div>
       <p class="en rv">Message from Representative</p>
       <p class="big rv">「撮って終わり」ではなく、<br><em>見る人に届くところまで</em>を、<br>一緒に考えます。</p>
       <p class="rv">陸上自衛隊で「写真班長」として、演習や災害派遣の記録、広報映像の制作を担当。規律ある現場で培った「一瞬を逃さない洞察力」と、最新のシネマティック機材を組み合わせ、企業や地域のストーリーを鮮明に記録・発信します。</p>
       <p class="rv">2026年、広島市安芸区で広島映写として独立。広報の現場を知る立場から、「撮って終わり」ではなく、見る人に届くところまでを一緒に考えます。</p>
       <div class="sign rv"><small>代表 ／ 映像クリエイター・フォトグラファー</small><b>本田 雅也</b><i>Masaya Honda</i></div>
+      <div class="career rv">
+        <p class="en">Career</p>
+        <h3>前職での実績</h3>
+        <figure><img loading="lazy" src="assets/img/jsdf-ribbons.jpg" alt="陸上自衛隊 在職中に受けた防衛記念章"></figure>
+        <ul>
+          <li>九州北部豪雨の災害派遣　<b>第4級防衛記念章</b></li>
+          <li>熊本地震の対応　<b>大規模災害における第一級防衛記念章</b></li>
+        </ul>
+        <p class="cap">陸上自衛隊在職中に受けた防衛記念章（10種）</p>
+      </div>
     </div>
   </div>
 </section>
