@@ -364,6 +364,24 @@ section{padding:150px 0;position:relative}
 .stats b{text-shadow:0 0 18px rgba(217,191,143,.45)}
 .btn-gold{box-shadow:0 0 24px rgba(217,191,143,.45)}.btn-gold:hover{box-shadow:0 0 36px rgba(217,191,143,.7)}
 @media (prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+/* スマホ（タッチ操作）では、マウスを乗せたときの色変化を出さず、押した瞬間だけ軽く沈む動きにする */
+@media (hover:none){
+  .btn:hover::before{transform:scaleX(0)}
+  .btn:hover{color:inherit;border-color:currentColor}
+  .btn-gold:hover{color:#fff;border-color:var(--gold)}
+  .btn:hover .ar{width:26px}
+  .clients li a:hover{background:none;color:var(--ink)}.clients li a:hover::after{color:var(--gold)}
+  .prob li:hover{padding-left:0;background:none}
+  .svc li:hover{padding-left:0}.svc li:hover::before{opacity:0}
+  .plan:hover{transform:none;box-shadow:none}
+  .card:hover .im img{transform:none}
+  .flow li:hover::before{background:var(--ink);color:var(--gold-l)}
+  .yt:hover .play{background:rgba(13,17,25,.7)}
+  .btn,.clients li a,.yt,.filters button{transition:transform .15s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}
+  .btn:active,.clients li a:active,.filters button:active{transform:scale(.96);opacity:.8}
+  .yt:active .play{transform:scale(.9);background:var(--gold)}
+}
+
 
 .cta h2{font-size:clamp(26px,4vw,52px);margin:26px 0 24px;color:#fff;line-height:1.6}
 .cta p{color:rgba(255,255,255,.8);margin-bottom:50px}
