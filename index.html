@@ -125,12 +125,13 @@ section{padding:150px 0;position:relative}
 .sh.c{text-align:center}.sh.c p{margin-inline:auto}
 
 /* ===== hero ===== */
-.hero{height:100vh;height:100svh;min-height:620px;padding:0;color:#fff;overflow:hidden;background:var(--ink)}
+.hero{height:auto;min-height:100vh;min-height:100svh;padding:0;color:#fff;overflow:hidden;background:var(--ink)}
 .hero .bg{position:absolute;inset:0}
 .hero .bg img,.hero .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 3.5s var(--ease)}
 .hero.go .bg img,.hero.go .bg video{transform:scale(1)}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,25,.55),rgba(13,17,25,.25) 40%,rgba(13,17,25,.85))}
-.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1400px;padding-top:40px}
+.hero-in{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1400px;padding-top:120px;padding-bottom:110px}
+@media(max-width:600px){.hero .kicker{font-size:12px;letter-spacing:.08em;gap:10px;flex-wrap:wrap}.hero .kicker::before{width:24px}}
 .hero .kicker{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--gold-l);letter-spacing:.16em;opacity:0;transition:opacity 1s .2s}
 .hero .kicker::before{content:"";width:40px;height:1px;background:var(--gold-l)}
 .hero.go .kicker{opacity:1}
@@ -215,7 +216,14 @@ section{padding:150px 0;position:relative}
 .videos video,.videos iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
 .videos figure{scroll-margin-top:100px}
 .videos figcaption a{font-size:12px;color:var(--gold);text-decoration:none;width:100%}
-.mask iframe{transform:scale(1.25);transition:transform 2.2s var(--ease)}.mask.in iframe{transform:scale(1)}
+.yt{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer;display:block}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .4s,transform 2.2s var(--ease)}
+.yt:hover img{opacity:1}
+.yt .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(13,17,25,.7);border:1px solid var(--gold-l);transition:.3s}
+.yt .play::after{content:"";position:absolute;left:27px;top:22px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.yt:hover .play{background:var(--gold)}
+.videos .mask{position:relative}
+.videos iframe{position:absolute;inset:0}
 .videos figcaption{padding:18px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px}
 .videos b{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink)}
 .videos span{font-size:12px;color:var(--muted)}
@@ -505,10 +513,10 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
   <div class="wrap">
     <div class="sh"><span class="en rv">Works</span><h2 class="rv">制作実績</h2><p class="rv">店舗・企業のPR映像から、SNS向けショート動画、商品撮影まで。</p></div>
     <div class="videos">
-      <figure class="rv" id="w-rasta"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/c1Hg5ubmuDw" title="お好み焼き 楽素太（ラスタ） 様" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>お好み焼き 楽素太（ラスタ） 様</b><span>YouTube番組の企画・撮影・編集・運用</span><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
-      <figure class="rv d1" id="w-yayoi"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/lC-HEGYkWDQ" title="株式会社ウエカド 様（弥生チャンネル）" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>株式会社ウエカド 様（弥生チャンネル）</b><span>YouTubeチャンネルの立ち上げ・撮影・編集・運用</span><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
-      <figure class="rv d2" id="w-lumbini"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Pjeu4CWf4v8" title="学校法人放光学園 中野ルンビニ幼稚園 様" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>学校法人放光学園 中野ルンビニ幼稚園 様</b><span>行事映像の撮影・編集・YouTube運用</span><a href="https://www.youtube.com/@lumbinikindergartennakano624" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
-      <figure class="rv d3" id="w-fdk"><div class="mask"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/t-nSRjJw2Sg" title="FDK 様（F.D.K.チャンネル）" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b>FDK 様（F.D.K.チャンネル）</b><span>YouTube番組の編集</span><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv" id="w-rasta"><div class="mask"><button class="yt" data-id="c1Hg5ubmuDw" aria-label="お好み焼き 楽素太（ラスタ） 様 を再生"><img loading="lazy" src="https://i.ytimg.com/vi/c1Hg5ubmuDw/hqdefault.jpg" alt="お好み焼き 楽素太（ラスタ） 様"><span class="play"></span></button></div><figcaption><b>お好み焼き 楽素太（ラスタ） 様</b><span>YouTube番組の企画・撮影・編集・運用</span><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv d1" id="w-yayoi"><div class="mask"><button class="yt" data-id="lC-HEGYkWDQ" aria-label="株式会社ウエカド 様（弥生チャンネル） を再生"><img loading="lazy" src="https://i.ytimg.com/vi/lC-HEGYkWDQ/hqdefault.jpg" alt="株式会社ウエカド 様（弥生チャンネル）"><span class="play"></span></button></div><figcaption><b>株式会社ウエカド 様（弥生チャンネル）</b><span>YouTubeチャンネルの立ち上げ・撮影・編集・運用</span><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv d2" id="w-lumbini"><div class="mask"><button class="yt" data-id="Pjeu4CWf4v8" aria-label="学校法人放光学園 中野ルンビニ幼稚園 様 を再生"><img loading="lazy" src="https://i.ytimg.com/vi/Pjeu4CWf4v8/hqdefault.jpg" alt="学校法人放光学園 中野ルンビニ幼稚園 様"><span class="play"></span></button></div><figcaption><b>学校法人放光学園 中野ルンビニ幼稚園 様</b><span>行事映像の撮影・編集・YouTube運用</span><a href="https://www.youtube.com/@lumbinikindergartennakano624" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv d3" id="w-fdk"><div class="mask"><button class="yt" data-id="t-nSRjJw2Sg" aria-label="FDK 様（F.D.K.チャンネル） を再生"><img loading="lazy" src="https://i.ytimg.com/vi/t-nSRjJw2Sg/hqdefault.jpg" alt="FDK 様（F.D.K.チャンネル）"><span class="play"></span></button></div><figcaption><b>FDK 様（F.D.K.チャンネル）</b><span>YouTube番組の編集</span><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
     </div>
 
     <div class="filters" id="filters">
@@ -789,6 +797,9 @@ $('#cform').addEventListener('submit',e=>{
 })();
 </script>
 <script>
+</script>
+<script>
+document.querySelectorAll('.yt').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture; web-share';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);}));
 </script>
 </body>
 </html>
