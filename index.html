@@ -146,6 +146,8 @@ section{padding:150px 0;position:relative}
 .trust li{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.88);letter-spacing:.1em}
 .trust li::before{content:"";width:6px;height:6px;border:1px solid var(--gold-l);transform:rotate(45deg)}
 .hero.go .lead,.hero.go .ctas,.hero.go .trust{opacity:1;transform:none}
+.ctas .btn{min-width:250px;justify-content:space-between;box-sizing:border-box}
+@media(max-width:600px){.ctas{flex-direction:column;align-items:stretch;max-width:340px}.cta .ctas{margin:0 auto}.ctas .btn{width:100%;min-width:0}}
 .hero .meta{position:absolute;z-index:2;left:28px;right:28px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--en);font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.7);max-width:1344px;margin:0 auto;opacity:0;transition:opacity 1s 1.2s}
 .hero.go .meta{opacity:1}
 .scroll{display:flex;align-items:center;gap:14px;font-size:11px}
