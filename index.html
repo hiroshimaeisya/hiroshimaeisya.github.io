@@ -142,9 +142,9 @@ section{padding:150px 0;position:relative}
 .hero h1 em{font-style:normal;color:var(--gold-l)}
 .hero .lead{max-width:660px;font-size:15px;color:rgba(255,255,255,.82);opacity:0;transform:translateY(20px);transition:1.2s var(--ease) .6s}
 .hero .ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:44px;opacity:0;transform:translateY(20px);transition:1.2s var(--ease) .75s}
-.trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;opacity:0;transition:opacity 1.2s .95s}
+.trust{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:12px 36px;margin-top:40px;opacity:0;transition:opacity 1.2s .95s}
 .trust li{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.88);letter-spacing:.1em}
-.trust li::before{content:"";width:6px;height:6px;border:1px solid var(--gold-l);transform:rotate(45deg)}
+.trust li::before{content:"";flex-shrink:0;width:6px;height:6px;border:1px solid var(--gold-l);transform:rotate(45deg)}
 .hero.go .lead,.hero.go .ctas,.hero.go .trust{opacity:1;transform:none}
 .ctas .btn{min-width:250px;justify-content:space-between;box-sizing:border-box}
 @media(max-width:600px){.ctas{flex-direction:column;align-items:stretch;max-width:340px}.cta .ctas{margin:0 auto}.ctas .btn{width:100%;min-width:0}}
@@ -154,7 +154,7 @@ section{padding:150px 0;position:relative}
 .scroll i{display:block;width:1px;height:60px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
 .scroll i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--gold-l);animation:sc 2.2s var(--ease) infinite}
 @keyframes sc{to{top:100%}}
-@media(max-width:700px){.hero .kicker{font-size:12px;gap:12px;letter-spacing:.08em}.trust{margin-top:30px}.hero .meta .co{display:none}.hero-in{justify-content:flex-end;padding-bottom:130px}}
+@media(max-width:700px){.hero .kicker{font-size:12px;gap:12px;letter-spacing:.08em}.trust{margin-top:30px}@media(max-width:520px){.trust{grid-template-columns:1fr}}.hero .meta .co{display:none}.hero-in{justify-content:flex-end;padding-bottom:130px}}
 
 /* ===== hiroshima / problems ===== */
 .hiro .grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
