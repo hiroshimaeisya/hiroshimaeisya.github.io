@@ -131,9 +131,9 @@ section{padding:150px 0;position:relative}
 .hero.go .bg img,.hero.go .bg video{transform:scale(1)}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,25,.55),rgba(13,17,25,.25) 40%,rgba(13,17,25,.85))}
 .hero-in{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1400px;padding-top:120px;padding-bottom:110px}
-@media(max-width:600px){.hero .kicker{font-size:12px;letter-spacing:.08em;gap:10px;flex-wrap:wrap}.hero .kicker::before{width:24px}}
+@media(max-width:600px){.hero .kicker{font-size:12px;letter-spacing:.08em;gap:10px;flex-wrap:wrap}}
 .hero .kicker{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--gold-l);letter-spacing:.16em;opacity:0;transition:opacity 1s .2s}
-.hero .kicker::before{content:"";width:40px;height:1px;background:var(--gold-l)}
+
 .hero.go .kicker{opacity:1}
 .hero h1{font-size:clamp(27px,5.4vw,80px);line-height:1.5;margin:26px 0 30px;font-weight:600;letter-spacing:.1em}
 .hero h1 .row{display:block;white-space:nowrap}
@@ -154,7 +154,7 @@ section{padding:150px 0;position:relative}
 .scroll i{display:block;width:1px;height:60px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
 .scroll i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--gold-l);animation:sc 2.2s var(--ease) infinite}
 @keyframes sc{to{top:100%}}
-@media(max-width:700px){.hero .kicker{font-size:12px;gap:12px;letter-spacing:.08em}.hero .kicker::before{width:24px}.trust{margin-top:30px}.hero .meta .co{display:none}.hero-in{justify-content:flex-end;padding-bottom:130px}}
+@media(max-width:700px){.hero .kicker{font-size:12px;gap:12px;letter-spacing:.08em}.trust{margin-top:30px}.hero .meta .co{display:none}.hero-in{justify-content:flex-end;padding-bottom:130px}}
 
 /* ===== hiroshima / problems ===== */
 .hiro .grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
