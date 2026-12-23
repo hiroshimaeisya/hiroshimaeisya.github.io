@@ -13,6 +13,7 @@
 - 実績カード追加：`id="cards"` の中の `<article class="card rv" data-c="video|photo|sns">` をコピーして書き換え
 - 実績動画追加：`class="videos"` の中の `<figure>` をコピー
 - 空き状況カレンダー：`assets/availability.json` だけを直す（`full`＝×、`ask`＝△、`updated`＝更新日、`until`＝何日先まで見せるか）。土日は自動で△になる。本人のGoogleカレンダーを見て日にちだけを入れ、予定の名前・場所・理由は絶対に書かない（このファイルは誰でも見られる）。自分の事務作業や短い用事では埋めない。撮影・旅行・帰省の日は×、午後だけ埋まる日や祝日は△。変えるときは、毎朝のレポートで変更案を見せて本人のOKをもらってから公開する
+- チャット：`assets/chat.js` の `QA`（決まった答え。AIは使わない）。料金や契約条件を変えたら、ここも必ず同じ内容に直す。`HUMAN` の言葉は自動で答えず本人に回す。受け取り側は `tools/chat-apps-script.gs`
 - ギャラリー写真：ページ下部 `<script>` の `row1` / `row2` 配列
 - Googleアナリティクス：`<head>` のコメント内 `G-XXXXXXXXXX` を測定IDに変えてコメントを外す
 
