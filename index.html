@@ -234,6 +234,7 @@ section{padding:150px 0;position:relative}
 .videos figcaption{padding:18px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px}
 .videos b{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink)}
 .videos span{font-size:12px;color:var(--muted)}
+@media(min-width:861px){.videos figure:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 14px);justify-self:center}}
 @media(max-width:860px){.videos{grid-template-columns:1fr}}
 .filters{display:flex;gap:10px;margin-bottom:44px;flex-wrap:wrap}
 .filters button{background:none;border:1px solid var(--line);padding:9px 24px;font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--muted);cursor:pointer;transition:.4s var(--ease)}
@@ -637,6 +638,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
       <figure class="rv d1" id="w-fdk"><div class="device"><img class="frame" src="assets/img/monitor.webp" alt="" aria-hidden="true"><a class="yt" href="https://www.youtube.com/watch?v=t-nSRjJw2Sg" target="_blank" rel="noopener" aria-label="有限会社F.D.K. 様（F.D.K.チャンネル）（YouTubeで開きます）"><span class="fb">有限会社F.D.K. 様（F.D.K.チャンネル）</span><img loading="lazy" src="https://i.ytimg.com/vi/t-nSRjJw2Sg/hqdefault.jpg" alt="有限会社F.D.K. 様（F.D.K.チャンネル）" onerror="this.remove()"><span class="play"></span><span class="go">YouTubeで見る ↗</span></a></div><figcaption><b>有限会社F.D.K. 様（F.D.K.チャンネル）</b><span>YouTube番組の編集</span><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
       <figure class="rv" id="w-delta"><div class="device"><img class="frame" src="assets/img/monitor.webp" alt="" aria-hidden="true"><a class="yt" href="https://www.youtube.com/watch?v=TQqvqIAo4L0" target="_blank" rel="noopener" aria-label="高木デルタ化工株式会社 様（YouTubeで開きます）"><span class="fb">高木デルタ化工株式会社 様</span><img loading="lazy" src="https://i.ytimg.com/vi/TQqvqIAo4L0/hqdefault.jpg" alt="高木デルタ化工株式会社 様" onerror="this.remove()"><span class="play"></span><span class="go">YouTubeで見る ↗</span></a></div><figcaption><b>高木デルタ化工株式会社 様</b><span>展示会用のAI外観検査システム紹介映像の企画・撮影・編集</span><a href="https://www.takakidelta.co.jp/" target="_blank" rel="noopener">会社のホームページを見る ↗</a></figcaption></figure>
       <figure class="rv d1" id="w-yayoi"><div class="device"><img class="frame" src="assets/img/monitor.webp" alt="" aria-hidden="true"><a class="yt" href="https://www.youtube.com/watch?v=x8vdoBYZHog" target="_blank" rel="noopener" aria-label="株式会社ウエカド 上角 弥生 様（弥生チャンネル）（YouTubeで開きます）"><span class="fb">株式会社ウエカド 上角 弥生 様（弥生チャンネル）</span><img loading="lazy" src="https://i.ytimg.com/vi/x8vdoBYZHog/hqdefault.jpg" alt="株式会社ウエカド 上角 弥生 様（弥生チャンネル）" onerror="this.remove()"><span class="play"></span><span class="go">YouTubeで見る ↗</span></a></div><figcaption><b>株式会社ウエカド 上角 弥生 様（弥生チャンネル）</b><span>「キラキラブック」を紹介するYouTubeチャンネルの開設・撮影・編集・運用</span><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
+      <figure class="rv" id="w-lumbini"><div class="device"><img class="frame" src="assets/img/monitor.webp" alt="" aria-hidden="true"><a class="yt" href="https://www.youtube.com/channel/UChFEIHTe2gVnBssVxb_ntoA" target="_blank" rel="noopener" aria-label="中野ルンビニ幼稚園 様（YouTubeチャンネルを開きます）"><span class="fb">中野ルンビニ幼稚園 様</span><span class="play"></span><span class="go">YouTubeで見る ↗</span></a></div><figcaption><b>中野ルンビニ幼稚園 様</b><span>園の行事などの動画の企画・撮影・編集、YouTubeチャンネルの運営</span><a href="https://www.youtube.com/channel/UChFEIHTe2gVnBssVxb_ntoA" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
     </div>
 
     <div class="cards" id="cards">
@@ -668,7 +670,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
     <div class="clients rv">
       <p class="en">Clients</p>
       <h3>取引実績</h3>
-      <ul><li><a href="https://www.takakidelta.co.jp/" target="_blank" rel="noopener">高木デルタ化工株式会社 様</a></li><li><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">お好み焼き 楽素太（ラスタ） 様</a></li><li><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">有限会社F.D.K. 様</a></li><li><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">株式会社ウエカド 様</a></li></ul>
+      <ul><li><a href="https://www.takakidelta.co.jp/" target="_blank" rel="noopener">高木デルタ化工株式会社 様</a></li><li><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">お好み焼き 楽素太（ラスタ） 様</a></li><li><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">有限会社F.D.K. 様</a></li><li><a href="https://www.youtube.com/@uekadoyayoi" target="_blank" rel="noopener">株式会社ウエカド 様</a></li><li><a href="https://www.youtube.com/channel/UChFEIHTe2gVnBssVxb_ntoA" target="_blank" rel="noopener">中野ルンビニ幼稚園 様</a></li></ul>
       <p class="note">押すと各社のYouTubeチャンネル・ホームページが開きます</p>
     </div>
   </div>
