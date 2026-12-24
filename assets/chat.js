@@ -57,8 +57,15 @@ const css=`
 .hc-f input{flex:1;min-width:0;border:0;padding:16px;font:inherit;font-size:16px;background:none;color:inherit;border-radius:0}
 .hc-f button{border:0;background:var(--i);color:#fff;font:inherit;font-size:14px;padding:0 22px;cursor:pointer}
 .hc :focus-visible,.hc-btn:focus-visible{outline:2px solid var(--g);outline-offset:-3px}
+@keyframes hc-in{from{opacity:0;transform:translateY(8px)}}
+.hc-tip{position:fixed;right:22px;bottom:88px;z-index:54;display:flex;align-items:flex-start;max-width:290px;background:#fff;border:1px solid #b08d57;box-shadow:0 10px 30px rgba(13,17,25,.2);animation:hc-in .4s;font-family:"Noto Sans JP",sans-serif}
+.hc-tip button{border:0;background:none;color:#1d222c;font:inherit;font-size:14px;line-height:1.7;text-align:left;cursor:pointer}
+.hc-tip .t{padding:13px 0 13px 16px}
+.hc-tip .x{flex-shrink:0;width:44px;height:44px;text-align:center;font-size:20px;line-height:1}
+@media(max-width:600px){.hc-tip{right:14px;bottom:76px;max-width:250px}}
+@media(prefers-reduced-motion:reduce){.hc-tip{animation:none}}
 @media(max-width:600px){.hc{inset:auto 0 0;width:auto;height:min(82dvh,640px);border-width:1px 0 0}.hc-btn{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}.hc-btn span{display:none}.hc-btn svg{width:22px;height:22px}}
-@media print{.hc,.hc-btn{display:none}}`;
+@media print{.hc,.hc-btn,.hc-tip{display:none}}`;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 document.head.append(el('style','',css));
 const open=el('button','hc-btn');open.type='button';open.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>チャットで質問</span>';open.setAttribute('aria-label','チャットで質問');
@@ -109,5 +116,15 @@ inp.onkeydown=e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229))e.prevent
 function close(){box.hidden=true;open.hidden=false}
 open.onclick=()=>{box.hidden=false;open.hidden=true;if(!started){started=true;mode('','質問を入力');const p=say('こんにちは、広島映写です。\n料金や撮影のことなど、気になることを聞いてください。');chips([...TOP.map(pick),talk]);down(p)}if(matchMedia('(hover:hover)').matches)inp.focus()};
 x.onclick=()=>{close();open.focus({preventScroll:true})};box.onkeydown=e=>{if(e.key==='Escape')x.onclick()};
+/* TIP_SEC秒たつか、料金の所まで来たら、1回だけ出す案内。同じ人には、ブラウザを閉じるまで二度出さない */
+const TIP_SEC=30;let tip=null,tipDone=false;
+try{tipDone=sessionStorage.getItem('hcTip')==='1'}catch(e){}
+const dropTip=()=>{tipDone=true;try{sessionStorage.setItem('hcTip','1')}catch(e){}if(tip){tip.remove();tip=null}};
+const showTip=()=>{if(tipDone||tip||!box.hidden)return;dropTip();tip=el('div','hc-tip');tip.setAttribute('role','status');
+  const a=el('button','t','ご質問があれば、こちらのチャットをお使いください。'),c=el('button','x','×');a.type=c.type='button';c.setAttribute('aria-label','案内を閉じる');
+  a.onclick=()=>open.click();c.onclick=dropTip;tip.append(a,c);document.body.append(tip)};
+open.addEventListener('click',dropTip);
+setTimeout(showTip,TIP_SEC*1000);
+const pr=document.getElementById('price');if(pr&&window.IntersectionObserver)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(showTip,1500)}},{rootMargin:'-30% 0px -30% 0px'}).observe(pr);
 window.__hcFind=t=>find(t)?.id||null;
 })();
