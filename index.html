@@ -246,8 +246,12 @@ section{padding:150px 0;position:relative}
 .videos figcaption{padding:18px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px}
 .videos b{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink)}
 .videos span{font-size:12px;color:var(--muted)}
-@media(min-width:861px){.videos figure:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 14px);justify-self:center}}
+@media(min-width:861px){.videos figure:last-child:nth-of-type(odd){grid-column:1/-1;width:calc(50% - 14px);justify-self:center}}
 @media(max-width:860px){.videos{grid-template-columns:1fr}}
+.wtop{grid-column:1/-1;margin-bottom:28px}.wtop img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 62%}
+.wtop p{display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap;margin:16px 0 0}.wtop a{font-size:12px;color:var(--gold);text-decoration:none;margin-left:auto}
+.cards .wtop{margin-bottom:0}.cards .wtop img{aspect-ratio:5/3}.wtop b{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink)}.wtop span{font-size:12px;color:var(--muted)}
+@media(max-width:860px){.wtop img{aspect-ratio:3/2}.cards .wtop img{aspect-ratio:5/3}.wtop a{margin-left:0;width:100%}}
 .filters{display:flex;gap:10px;margin-bottom:44px;flex-wrap:wrap}
 .filters button{background:none;border:1px solid var(--line);padding:9px 24px;font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--muted);cursor:pointer;transition:.4s var(--ease)}
 .filters button:hover{border-color:var(--gold);color:var(--gold)}
@@ -678,6 +682,7 @@ fetch('blog/').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
       <button class="on" data-f="all">All</button><button data-f="video">Video</button><button data-f="photo">Photo</button>
     </div>
     <div class="videos">
+      <div class="wtop rv"><img loading="lazy" src="assets/img/hero-shooting4.webp" alt="弥生チャンネルの撮影風景。大型の照明とカメラを組んだインタビュー撮影"><p><b>弥生チャンネルの撮影風景</b><span>株式会社ウエカド 上角 弥生 様</span><a href="works/yayoi.html">この実績をくわしく見る →</a></p></div>
       <figure class="rv" id="w-rasta"><div class="device"><img class="frame" src="assets/img/monitor.webp" alt="" aria-hidden="true"><a class="yt" href="https://www.youtube.com/watch?v=c1Hg5ubmuDw" target="_blank" rel="noopener" aria-label="お好み焼き 楽素太（ラスタ） 様（YouTubeで開きます）"><span class="fb">お好み焼き 楽素太（ラスタ） 様</span><img loading="lazy" src="https://i.ytimg.com/vi/c1Hg5ubmuDw/hqdefault.jpg" alt="お好み焼き 楽素太（ラスタ） 様" onerror="this.remove()"><span class="play"></span><span class="go">YouTubeで見る ↗</span></a></div><figcaption><b>お好み焼き 楽素太（ラスタ） 様</b><span>YouTube番組の企画・撮影・編集・運用</span><a href="works/rasta.html">この実績をくわしく見る →</a><a href="https://www.youtube.com/@rasta_mocchi" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
       <figure class="rv d1" id="w-fdk"><div class="device"><img class="frame" src="assets/img/monitor.webp" alt="" aria-hidden="true"><a class="yt" href="https://www.youtube.com/watch?v=t-nSRjJw2Sg" target="_blank" rel="noopener" aria-label="有限会社F.D.K. 様（F.D.K.チャンネル）（YouTubeで開きます）"><span class="fb">有限会社F.D.K. 様（F.D.K.チャンネル）</span><img loading="lazy" src="https://i.ytimg.com/vi/t-nSRjJw2Sg/hqdefault.jpg" alt="有限会社F.D.K. 様（F.D.K.チャンネル）" onerror="this.remove()"><span class="play"></span><span class="go">YouTubeで見る ↗</span></a></div><figcaption><b>有限会社F.D.K. 様（F.D.K.チャンネル）</b><span>YouTube番組の編集</span><a href="works/fdk.html">この実績をくわしく見る →</a><a href="https://www.youtube.com/@f.d.k.2351" target="_blank" rel="noopener">YouTubeチャンネルを見る ↗</a></figcaption></figure>
       <figure class="rv" id="w-delta"><div class="device"><img class="frame" src="assets/img/monitor.webp" alt="" aria-hidden="true"><a class="yt" href="https://www.youtube.com/watch?v=TQqvqIAo4L0" target="_blank" rel="noopener" aria-label="高木デルタ化工株式会社 様（YouTubeで開きます）"><span class="fb">高木デルタ化工株式会社 様</span><img loading="lazy" src="https://i.ytimg.com/vi/TQqvqIAo4L0/hqdefault.jpg" alt="高木デルタ化工株式会社 様" onerror="this.remove()"><span class="play"></span><span class="go">YouTubeで見る ↗</span></a></div><figcaption><b>高木デルタ化工株式会社 様</b><span>展示会用のAI外観検査システム紹介映像の企画・撮影・編集</span><a href="works/takaki-delta.html">この実績をくわしく見る →</a><a href="https://www.takakidelta.co.jp/" target="_blank" rel="noopener">会社のホームページを見る ↗</a></figcaption></figure>
@@ -686,6 +691,7 @@ fetch('blog/').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
     </div>
 
     <div class="cards" id="cards">
+      <div class="wtop rv"><img loading="lazy" src="assets/img/works-photo-top.jpg" alt="黄色い背景紙の前に据えた撮影用カメラ"><p><b>背景紙を使った撮影</b><span>撮影の様子</span></p></div>
       <article class="card rv" data-c="photo"><div class="im"><img loading="lazy" src="assets/img/gs-uS7I8AJ8.jpg" alt="スニーカーブランド商品撮影"></div><div class="tx"><span class="cat">Photo</span><h3>スニーカーブランド</h3><span class="sub">商品撮影 / ファッション</span><p>モデルを起用した着用シーンを含むスタイリング撮影。</p></div></article>
       <article class="card rv" data-c="photo"><div class="im"><img loading="lazy" src="assets/img/gs-IK4jCna3.jpg" alt="サッカークラブ プロモーション撮影" style="object-position:center 25%"></div><div class="tx"><span class="cat">Photo</span><h3>サッカークラブ プロモーション</h3><span class="sub">スポーツ撮影 / プロモーション</span><p>Jリーグクラブのプロモーション撮影。ユニフォーム着用によるファン向けビジュアル制作。</p></div></article>
       <article class="card rv" data-c="photo"><div class="im"><img loading="lazy" src="assets/img/gs-cgaE26sT.jpg" alt="ポートレート撮影"></div><div class="tx"><span class="cat">Photo</span><h3>ポートレート撮影</h3><span class="sub">ポートレート / アーティスト</span><p>アーティスト・モデルのポートレート撮影。光と影を活かした印象的なビジュアル表現。</p></div></article>

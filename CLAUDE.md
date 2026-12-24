@@ -11,6 +11,7 @@
 - 料金：`index.html` の `id="price"` セクション（月額プランは `class="plan"`、写真料金は `class="pg"` の中の `<dt>`項目 / `<dd>`金額）
 - 会社概要：`id="company"` の `<dl>`（`<dt>`項目名 / `<dd>`内容）
 - 実績カード追加：`id="cards"` の中の `<article class="card rv" data-c="video|photo|sns">` をコピーして書き換え
+- 実績の先頭の大きい写真：`class="wtop rv"`。映像は弥生さんの撮影風景（`hero-shooting4.webp`）、写真は背景紙とカメラ（`works-photo-top.jpg`、上はカメラぎりぎり・下は背景紙が床に広がり始める所まで）
 - 実績動画追加：`class="videos"` の中の `<figure>` をコピー
 - 空き状況カレンダー：`assets/availability.json` だけを直す（`full`＝×、`ask`＝△、`updated`＝更新日、`until`＝何日先まで見せるか）。土日は自動で△になる。本人のGoogleカレンダーを見て日にちだけを入れ、予定の名前・場所・理由は絶対に書かない（このファイルは誰でも見られる）。自分の事務作業や短い用事では埋めない。撮影・旅行・帰省の日は×、午後だけ埋まる日や祝日は△。変えるときは、毎朝のレポートで変更案を見せて本人のOKをもらってから公開する
 - ブログ：記事は `blog/`。トップの「最新のブログ」（`id="blog"`）は `blog/index.html` の一覧の上から3本を自動で表示するので、記事を足すときに `index.html` は直さなくてよい
