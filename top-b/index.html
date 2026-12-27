@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0}img{max-width:100%}</style></head><body><title>絞りのトップ試作</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0;background:#0b0b0c}img{max-width:100%}</style></head><body><title>絞りのトップ試作</title>
 <meta name="claude:search" content="広島映写のホームページのトップ1画面の試作。ロゴと同じ8枚羽根のカメラの絞りが中央にあり、羽根にマウスを合わせると、光の点が映像、音声波形、フィルムに変わる。羽根を押すと実績や料金が開く。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
@@ -24,6 +24,8 @@ body{background:#0b0b0c;color:var(--ink);font:500 15px/1.7 "Zen Kaku Gothic New"
 .shade{position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(8,7,6,.5));pointer-events:none}
 #iris{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #iris path{stroke:rgba(241,236,226,.045);stroke-width:1;fill-opacity:0}
+#intro{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#label,header{transition:opacity .5s}.in #label,.in header{opacity:0!important}
 #grain{position:absolute;inset:0;pointer-events:none;opacity:.075;mix-blend-mode:screen}
 #shots{position:absolute;inset:0;pointer-events:none}#shots img{position:absolute;object-fit:cover;opacity:0;transition:none}
 .sh #shots img{opacity:.92;transition:opacity .35s}
@@ -58,7 +60,7 @@ header{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;ju
 header img{width:150px;height:auto;display:block}
 header a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:44px}
 #hr{display:flex;align-items:center;gap:18px}
-.tl{line-height:1.25!important;padding:6px 0;text-align:right}.tl small{display:block;font:500 12px/1.4 "Zen Kaku Gothic New",sans-serif;color:#cfc8bb}
+#cta{border:0;background:#b08d57;color:#fff;font-weight:700;font-size:15px;line-height:44px;padding:0 22px;transition:background .2s}#cta:hover{background:#d9822b}.em #cta,.open #cta{display:none}
 #snd{border:0;background:none;color:#cfc8bb;font-size:14px;line-height:44px;padding:0 4px}
 #foot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding:0 max(3vw,16px,env(safe-area-inset-right,0px)) max(26px,env(safe-area-inset-bottom,0px)) max(3vw,16px,env(safe-area-inset-left,0px))}
 h1{margin:0;font:700 clamp(17px,1.45vw,23px)/1.7 "Shippori Mincho B1","Hiragino Mincho ProN",serif}
@@ -97,7 +99,7 @@ button,.btn{font:inherit;cursor:pointer}
 <div class="shade"></div><div id="grain"></div><div id="flash"></div>
 <svg id="iris" aria-hidden="true"><defs></defs></svg>
 <div id="label" aria-live="polite"></div>
-<header><img src="media/logo.png" alt="広島映写 HIROSHIMA EISHA"><div id="hr"><button id="snd" aria-pressed="true">音 オン</button><a href="tel:08056085473" class="tl"><small>お電話でのご相談</small>080-5608-5473</a></div></header>
+<header><img src="media/logo.png" alt="広島映写 HIROSHIMA EISHA"><div id="hr"><button id="snd" aria-pressed="true">音 オン</button><button id="cta">無料相談</button></div></header>
 <ul id="keys"></ul>
 <h1 class="sr">広島映写　映像制作・写真撮影</h1>
 <section id="card" hidden aria-label="くわしい内容"><button id="shut">閉じる</button><h2 id="ct"></h2><p class="k" id="ck"></p><p id="cp"></p><a class="btn" id="cl" target="_blank" rel="noopener"></a></section>
@@ -243,7 +245,7 @@ function dots(t,dt){lights(t);if(form==='lens')lensAt();
   let dx=lx-x,dy=ly-y;const q=Math.sqrt(dx*dx+dy*dy),nr=form==='pic'?near*.7:near;
   if(q<nr&&power>.01){const f=1-q/nr,z=f*f*(3-2*f)*power,p=form==='pic'?.12:form==='grid'?.62:form==='iris'?.3:form==='finder'||form==='burst'?.05:.4;x+=dx*z*p;y+=dy*z*p;s*=1+z*(form==='grid'?1.1:.6);const m=Math.min(1,z*1.7),h2=Math.min(1,q/nr*1.5);R1=L(R1,L(ac[0],ad[0],h2),m);G1=L(G1,L(ac[1],ad[1],h2),m);B1=L(B1,L(ac[2],ad[2],h2),m);if(A>.03)A=Math.min(1,A+z*.7)}
   if(!b){const h=Math.hypot((px[i]-cx)/rad/.62,(py[i]-cy)/rad/.38);if(h<1.15)A*=Math.max(.05,Math.min(1,(h-.75)*2.5))}
-  if(age>Math.hypot(x-cx,y-cy)/W*.45||born<1){const k=form==='pic'||form==='film'||form==='burst'||form==='finder'?150:95,da=Math.exp(-(form==='grid'?11:19)*dt);vx[i]=(vx[i]+(x-px[i])*k*dt)*da;vy[i]=(vy[i]+(y-py[i])*k*dt)*da}
+  if(!(intro&&now-intro.t0<.7)&&(age>Math.hypot(x-cx,y-cy)/W*.45||born<1)){const k=form==='pic'||form==='film'||form==='burst'||form==='finder'?150:95,da=Math.exp(-(form==='grid'?11:19)*dt);vx[i]=(vx[i]+(x-px[i])*k*dt)*da;vy[i]=(vy[i]+(y-py[i])*k*dt)*da}
   px[i]+=vx[i]*dt;py[i]+=vy[i]*dt;
   const o=i*7;buf[o]=px[i];buf[o+1]=py[i];buf[o+2]=s;buf[o+3]=R1;buf[o+4]=G1;buf[o+5]=B1;buf[o+6]=A*(open>=0&&form!=='pic'?.5:1)}
  GL.bufferData(GL.ARRAY_BUFFER,buf,GL.DYNAMIC_DRAW);GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);
@@ -271,10 +273,19 @@ function pick(s,f){f=f||(typeof s==='number'?B[s].f:s?'iris':'grid');if(s===sel&
 async function show(i){if(!B[i].t){const w=wake();if(w)await w;if(sel===i){pick(null);void st.offsetWidth}pick(i);lastS=0;shutter(.34);return}const w=wake();pick(i);if(w)await w;lastS=0;shutter(.34);open=i;const b=B[i];st.classList.add('open');if(b.el){clearTimeout(b.tm);b.el.classList.add('on')}
  $('ct').textContent=b.t;$('ck').textContent=b.k;$('cp').textContent=b.p||'';if(b.w)$('cp').append(...b.w.map(([n,u])=>{const a=document.createElement('a');a.className='wk';a.href=YT+u;a.textContent=n;return a}));$('cl').hidden=!b.l;if(b.l){$('cl').textContent=b.l[0];$('cl').href=b.l[1];const h=b.l[1].split('#')[1];$('cl').target=EM&&h?'_self':'_blank';$('cl').onclick=EM&&h?e=>{e.preventDefault();hide();parent.abGo?parent.abGo(h):parent.location.hash=h}:null}$('card').hidden=false;$('shut').focus({preventScroll:true});if(!still.matches)gl8=1}
 function hide(){open=-1;st.classList.remove('open');$('card').hidden=true;lastMove=performance.now()}
+$('cta').onclick=e=>{e.stopPropagation();show(6)};
 $('shut').onclick=e=>{e.stopPropagation();hide()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)hide()});
 function hit(x,y){const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy)/rad;if(r<.54)return'center';if(r>1.18)return null;
  return Math.floor(wrap((Math.atan2(dy,dx)-T0)/D-Math.max(0,1-r)*62-(-2),360)/45)}
+let intro=null;
+function curtain(o,glow){const x=intro.x,v=intro.v,W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2),R=Math.hypot(W,H),r=R*.56*o,tw=o*.9;
+ if(v.width!==Math.round(W*d)||v.height!==Math.round(H*d)){v.width=Math.round(W*d);v.height=Math.round(H*d)}
+ x.setTransform(d,0,0,d,W/2*d,H/2*d);x.globalAlpha=1;x.clearRect(-W,-H,W*2,H*2);
+ for(let i=0;i<8;i++){x.save();x.rotate(i*Math.PI/4+tw);const g=x.createLinearGradient(r,0,r+R*.42,R*.1),k=glow;g.addColorStop(0,`rgb(${11+47*k},${11+40*k},${12+30*k})`);g.addColorStop(.12,`rgb(${11+22*k},${11+18*k},${12+13*k})`);g.addColorStop(1,'#0b0b0c');
+  x.beginPath();x.moveTo(r,-r*.4143-1);x.lineTo(r,R*1.2);x.lineTo(R*1.3,R*1.2);x.lineTo(R*1.3,-R*.55);x.closePath();x.fillStyle=g;x.fill();x.restore()}
+ for(let i=0;i<8;i++){x.save();x.rotate(i*Math.PI/4+tw);const L=R*(.08+.52*glow),l=x.createLinearGradient(0,-r*.4143,0,L);l.addColorStop(0,'rgba(255,226,170,.95)');l.addColorStop(.5,'rgba(217,150,70,.35)');l.addColorStop(1,'rgba(217,150,70,0)');
+  x.beginPath();x.moveTo(r,-r*.4143);x.lineTo(r,L);x.strokeStyle=l;x.lineWidth=5;x.globalAlpha=.18*glow;x.stroke();x.globalAlpha=glow;x.lineWidth=1.5;x.stroke();x.restore()}}
 const ui=e=>e.target.closest('button,a,#card');
 st.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(power<.02){lx=mx;ly=my}lastMove=performance.now();if(open>=0||ui(e))return;const h=hit(mx,my);if(h!==null){pick(h);st.style.cursor=typeof h==='number'?'pointer':'default'}else{st.style.cursor='default';pick(null)}});
 st.addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;lastMove=performance.now()});
@@ -282,13 +293,14 @@ st.addEventListener('pointerleave',()=>{lastMove=performance.now()-2500});
 st.addEventListener('click',e=>{if(ui(e)||open>=0)return;const h=hit(e.clientX,e.clientY);if(typeof h!=='number'){seen=-1;if(touch)pick(h);return}if(touch&&seen!==h){seen=h;pick(h);if(B[h].t)lab.innerHTML=B[h].n+'<small>もう一度押すと開きます</small>';return}show(h)});
 let seen=-1,now=0,prev=0,acc=[0,0,0,0];
 function frame(ms){const dt=Math.min(.05,(ms-prev)/1000||.016);prev=ms;now=ms/1000;const idle=ms-lastMove,over=hit(mx,my)!==null;
+ let hold=false;if(intro){if(!intro.t0){intro.t0=now}const T=now-intro.t0;hold=T<.7;if(T<1.05){const a=Math.min(1,T/.35),p=Math.min(1,Math.max(0,(T-.35)/.65));curtain(p*p*(3-2*p),a*a*(3-2*a))}else{intro.v.remove()}if(T>1.1&&st.classList.contains('in')){st.classList.remove('in');if(EM)parent.postMessage('irisIn',location.origin)}if(T>1.8)intro=null;if(hold)born=now}
  if(open<0&&!touch&&sel!==null&&!over&&idle>400){seen=-1;pick(null)}if(open<0&&touch&&sel!==null&&idle>9000){seen=-1;pick(null)}
  power+=((idle<2500&&open<0?1:0)-power)*.08;lx+=(mx-lx)*.16;ly+=(my-ly)*.16;gl8*=Math.pow(.00008,dt);if(gl8<.02)gl8=0;
  const b=typeof sel==='number'?B[sel]:null;
  const ma=Math.atan2(my-cy,mx-cx),sp=still.matches?0:Math.sin(now*.25)*.05;
  const sa=now-shutT,K=sa<.07?sa/.07:sa<.13?1:Math.max(0,1-(sa-.13)/.24);
  B.forEach((q,i)=>{const mid=T0+(i*45+40)*D,df=Math.abs(wrap(ma-mid+Math.PI,6.2832)-Math.PI),pr=power*Math.max(0,1-df/1.7);
-  const to=open>=0?2.6:sel===i?.86:b?.72:sel==='center'?.74:.62,tl=open>=0?0:sel===i?(q.im&&now-born>1.5?.16:1):0;q.o+=(to-q.o)*(open>=0?.06:.11);q.lit+=(tl-q.lit)*(tl>q.lit?.34:.12);
+  const to=open>=0?2.6:sel===i?.86:b?.72:sel==='center'?.74:.62,tl=open>=0?0:sel===i?(q.im&&now-born>1.5?.16:1):0;if(!hold)q.o+=(to-q.o)*(open>=0?.06:.11);q.lit+=(tl-q.lit)*(tl>q.lit?.34:.12);
   const oo=L(Math.min(q.o,1.1),.015,K);blade(q,i,K>0?oo:q.o,sp+((K>0?oo:q.o)-.49)*-.5);q.path.style.fill=K>.02&&sel!==i?'#0d0c0c':'';q.path.style.fillOpacity=Math.max(q.lit,K*.97);q.bo+=((open>=0?0:isP(b)?0:sel===i?0:b?.5:1)-q.bo)*.12;q.body.style.opacity=q.bo;q.base.style.opacity=open>=0?Math.max(K,q.bo):sel===i?Math.min(1,q.lit*1.1):Math.min(1,q.bo*2);q.path.style.strokeOpacity=K>.05?1:open>=0?Math.max(0,1-(q.o-.8)):isP(b)&&sel!==i?.32:1});
  {const rest=sel===null&&open<0||sel==='center'&&open<0,near=power>.35&&open<0||sel==='center';
  if(!still.matches)lt+=dt*(.52+.2*Math.sin(now*.43));const go=T0+lt;
@@ -303,6 +315,9 @@ function frame(ms){const dt=Math.min(.05,(ms-prev)/1000||.016);prev=ms;now=ms/10
  $('g1').style.transform=`translate(${W*.05+lx*.35*power}px,${H*.45+(ly-H*.45)*.5*power}px)`;$('g2').style.transform=`translate(${W*1.0}px,${H*.55}px)`;
  if(GL)dots(now,dt);back(now);if(!document.hidden)requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(frame)});
+/* 入り：真っ暗 → 画面いっぱいの絞りが開く → 点々が集まり、小さい絞りとロゴが浮かぶ。ホームページでは最初の1回だけ */
+let seenIn=false;try{seenIn=EM&&!/[?&]again/.test(location.search)&&localStorage.getItem('irisIn')==='1';if(EM)localStorage.setItem('irisIn','1')}catch(e){}
+if(!seenIn&&!still.matches){const v=document.createElement('canvas');v.id='intro';st.append(v);intro={v,x:v.getContext('2d'),t0:0};st.classList.add('in');B.forEach(q=>q.o=.015);curtain(0,0);setTimeout(()=>{if(intro){intro.v.remove();intro=null;st.classList.remove('in')}},6000)}
 size();addEventListener('resize',size);for(let i=0;i<N;i++){px[i]=cx+(rnd[i]-.5)*W;py[i]=cy+(Math.random()-.5)*H}
 pick(null);sel=undefined;pick(null);requestAnimationFrame(frame);
 }</script>

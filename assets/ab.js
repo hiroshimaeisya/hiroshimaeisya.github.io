@@ -34,7 +34,9 @@ function abJoin(top){
 const done={},send=n=>{if(done[n]||q||!ON||bot||typeof gtag!=='function')return;done[n]=1;gtag('event','top_'+v+'_'+n)};
 document.addEventListener('DOMContentLoaded',()=>{
   const hero=document.getElementById('hero');let top=hero;
-  if(v==='b'){top=document.createElement('section');top.id='heroB';top.innerHTML='<iframe src="top-b/?embed" title="広島映写の作品と写真" allow="autoplay"></iframe><a href="#blog">続きを見る</a>';hero.before(top)}
+  if(v==='b'){top=document.createElement('section');top.id='heroB';let first=true;try{first=!!q||localStorage.getItem('irisIn')!=='1'}catch(e){}
+    if(first&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('top-in');setTimeout(()=>document.documentElement.classList.remove('top-in'),2600);addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='irisIn')document.documentElement.classList.remove('top-in')})}
+    top.innerHTML='<iframe src="top-b/?embed'+(q?'&again':'')+'" title="広島映写の作品と写真" allow="autoplay"></iframe><a href="#blog">続きを見る</a>';hero.before(top)}
   if(v==='b')abJoin(top);
   send('view');let sec=0;setInterval(()=>{if(document.hidden)return;sec++;if(sec===30)send('stay30');if(sec===60)send('stay60')},1000);
   const wait={},see=new IntersectionObserver(es=>es.forEach(e=>{const n=e.target.dataset.ab;clearTimeout(wait[n]);if(e.isIntersecting)wait[n]=setTimeout(()=>send(n),2000)}),{rootMargin:'-35% 0px -35% 0px'});
