@@ -46,7 +46,7 @@ body{background:#0b0b0c;color:var(--ink);font:500 15px/1.7 "Zen Kaku Gothic New"
 .fl #flash{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0}6%{opacity:.75}100%{opacity:0}}
 #pics>.fo.on{animation:fo 1.5s ease-out}@keyframes fo{0%{filter:blur(26px) brightness(.92)}45%{filter:blur(2px) brightness(.92)}65%{filter:blur(12px) brightness(.92)}100%{filter:blur(0) brightness(.92)}}
 @media(prefers-reduced-motion:reduce){.fl #flash,#pics>.on{animation:none!important}}
-.wk{display:block;color:var(--ink);line-height:44px;text-decoration:none;border-top:1px solid rgba(241,236,226,.18)}.wk:hover{color:#f0a548}
+.wk{display:block;color:var(--ink);line-height:44px;text-decoration:none;border-top:1px solid rgba(241,236,226,.18)}.wk:hover{color:#e2cba6}
 #flare{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;pointer-events:none;opacity:0;background:radial-gradient(ellipse 50% .7% at 50% 50%,rgba(236,205,160,.34),transparent 70%),radial-gradient(circle,rgba(198,140,78,.26),rgba(150,96,50,.08) 24%,transparent 48%)}
 #label{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;white-space:nowrap;font:700 18px/1.4 "Shippori Mincho B1","Hiragino Mincho ProN",serif;text-shadow:0 0 4px #000,0 0 14px #000,0 0 28px #000}
 #stage.pp #label{top:auto!important;bottom:26px;transform:translateX(-50%)}
@@ -60,7 +60,7 @@ header{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;ju
 header img{width:150px;height:auto;display:block}
 header a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:44px}
 #hr{display:flex;align-items:center;gap:18px}
-#cta{border:0;background:#b08d57;color:#fff;font-weight:700;font-size:15px;line-height:44px;padding:0 22px;transition:background .2s}#cta:hover{background:#d9822b}.em #cta,.open #cta{display:none}
+#cta{border:0;background:#b08d57;color:#fff;font-weight:700;font-size:15px;line-height:44px;padding:0 22px;transition:background .2s}#cta:hover{background:#c4ab82}.em #cta,.open #cta{display:none}
 #snd{border:0;background:none;color:#cfc8bb;font-size:14px;line-height:44px;padding:0 4px}
 #foot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding:0 max(3vw,16px,env(safe-area-inset-right,0px)) max(26px,env(safe-area-inset-bottom,0px)) max(3vw,16px,env(safe-area-inset-left,0px))}
 h1{margin:0;font:700 clamp(17px,1.45vw,23px)/1.7 "Shippori Mincho B1","Hiragino Mincho ProN",serif}
@@ -69,9 +69,9 @@ h1 span{display:inline-block}
 #foot p{margin:4px 0 0;font-size:14px;color:#cfc8bb}
 button,.btn{font:inherit;cursor:pointer}
 .btn{display:inline-block;border:0;background:rgba(241,236,226,.1);color:#f1ece2;transition:background .2s,color .2s;font-weight:700;font-size:16px;line-height:52px;padding:0 28px;text-decoration:none}
-.btn:hover{background:#d9822b;color:#140d05}
-#card .btn{position:relative;overflow:hidden;background:linear-gradient(100deg,#c9701f,#f0a548 45%,#ffd79a 52%,#e39334 60%,#c9701f);background-size:260% 100%;color:#140d05;box-shadow:0 0 0 1px rgba(255,214,150,.55),0 0 18px rgba(240,165,72,.5),0 0 46px rgba(217,130,43,.3);animation:sheen 4.5s linear infinite,bg 4.5s steps(1) infinite;transition:box-shadow .2s}
-#card .btn:hover,#card .btn:focus-visible{box-shadow:0 0 0 1px #ffe3b8,0 0 26px rgba(255,190,100,.85),0 0 70px rgba(240,165,72,.5);animation:sheen 1.6s linear infinite,bg .5s steps(1) 1}
+.btn:hover{background:#c4ab82;color:#140d05}
+#card .btn{position:relative;overflow:hidden;background:linear-gradient(100deg,#9c835d,#c4ab82 42%,#f3e7d0 52%,#c4ab82 62%,#9c835d);background-size:260% 100%;color:#140d05;box-shadow:0 0 0 1px rgba(243,231,208,.5),0 0 18px rgba(226,203,166,.42),0 0 46px rgba(179,154,114,.28);animation:sheen 4.5s linear infinite,bg 4.5s steps(1) infinite;transition:box-shadow .2s}
+#card .btn:hover,#card .btn:focus-visible{box-shadow:0 0 0 1px #f3e7d0,0 0 26px rgba(236,218,186,.75),0 0 70px rgba(196,171,130,.45);animation:sheen 1.6s linear infinite,bg .5s steps(1) 1}
 @keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
 @keyframes bg{0%,100%,8%{clip-path:none;transform:none;text-shadow:none}1%{clip-path:inset(0 0 58% 0);transform:translateX(-7px);text-shadow:3px 0 #1fb6c9,-3px 0 #e0332a}3%{clip-path:inset(38% 0 0 0);transform:translateX(6px);text-shadow:-4px 0 #1fb6c9,4px 0 #e0332a}5%{clip-path:none;transform:translateX(-2px);text-shadow:2px 0 #1fb6c9,-2px 0 #e0332a}}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
