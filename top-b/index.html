@@ -31,10 +31,11 @@ body{background:#0b0b0c;color:var(--ink);font:500 15px/1.7 "Zen Kaku Gothic New"
 #pics>div>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #pics>.m-lens{filter:none}.bl{position:absolute;inset:0;backdrop-filter:blur(16px) brightness(.5) saturate(.8);-webkit-backdrop-filter:blur(16px) brightness(.5) saturate(.8);-webkit-mask:radial-gradient(circle var(--lr,260px) at var(--lx,50%) var(--ly,50%),transparent 97%,#000);mask:radial-gradient(circle var(--lr,260px) at var(--lx,50%) var(--ly,50%),transparent 97%,#000)}
 #pics>.m-flash{filter:none;transform:none;transition:opacity .2s}
-#pics b{position:absolute;top:0;bottom:0;left:calc(var(--k)*25%);width:25.1%;overflow:hidden;box-shadow:inset 1px 0 rgba(8,7,6,.7);background:linear-gradient(transparent 70%,rgba(8,7,6,.72))}
+#pics b{position:absolute;top:0;bottom:0;left:0;width:27.1%;overflow:hidden;box-shadow:-1px 0 rgba(8,7,6,.7)}#pics b:nth-child(2){left:27%;width:23.1%}#pics b:nth-child(3){left:50%;width:23.1%}#pics b:nth-child(4){left:73%}
+#pics b video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 22%}#pics b:nth-child(2) video{object-position:78% 22%}#pics b:nth-child(3) video{object-position:70% 22%}#pics b:nth-child(4) video{object-position:52% 22%}#pics b::after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(transparent,rgba(8,7,6,.72))}
 #pics b i{position:absolute;inset:0;background:#0b0b0c}#pics .on b i{transform:translateY(calc(101% - 202%*mod(var(--k),2)));transition:transform .7s cubic-bezier(.7,0,.15,1) calc(var(--k)*.11s)}
-#pics b span{position:absolute;left:18px;right:12px;bottom:18px;font:700 17px/1.4 "Shippori Mincho B1","Hiragino Mincho ProN",serif;text-shadow:0 0 10px #000}
-@media(max-width:699px){#pics b{left:0;width:100%;top:calc(var(--k)*25%);bottom:auto;height:25.1%;box-shadow:inset 0 1px rgba(8,7,6,.7)}#pics b span{bottom:10px;font-size:15px}}
+#pics b span{position:absolute;z-index:1;left:18px;right:12px;bottom:18px;font:700 17px/1.4 "Shippori Mincho B1","Hiragino Mincho ProN",serif;text-shadow:0 0 10px #000}
+@media(max-width:699px){#pics b:nth-child(n){left:0;width:100%;top:calc(var(--k)*25%);bottom:auto;height:25.1%;box-shadow:inset 0 1px rgba(8,7,6,.7)}#pics b span{bottom:10px;font-size:15px}}
 .jp #label{display:none}
 .em #pics b span{bottom:66px}@media(max-width:699px){.em #pics b span{bottom:10px}.em #pics b:last-child span{bottom:76px}}
 #pics>.m-finder.on{animation:hh 11s ease-in-out infinite}@keyframes hh{0%,100%{transform:scale(1.05) translate(0,0)}27%{transform:scale(1.05) translate(-.7%,.5%)}55%{transform:scale(1.05) translate(.5%,-.4%)}78%{transform:scale(1.05) translate(.7%,.4%)}}
@@ -57,6 +58,7 @@ header{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;ju
 header img{width:150px;height:auto;display:block}
 header a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:44px}
 #hr{display:flex;align-items:center;gap:18px}
+.tl{line-height:1.25!important;padding:6px 0;text-align:right}.tl small{display:block;font:500 12px/1.4 "Zen Kaku Gothic New",sans-serif;color:#cfc8bb}
 #snd{border:0;background:none;color:#cfc8bb;font-size:14px;line-height:44px;padding:0 4px}
 #foot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding:0 max(3vw,16px,env(safe-area-inset-right,0px)) max(26px,env(safe-area-inset-bottom,0px)) max(3vw,16px,env(safe-area-inset-left,0px))}
 h1{margin:0;font:700 clamp(17px,1.45vw,23px)/1.7 "Shippori Mincho B1","Hiragino Mincho ProN",serif}
@@ -95,7 +97,7 @@ button,.btn{font:inherit;cursor:pointer}
 <div class="shade"></div><div id="grain"></div><div id="flash"></div>
 <svg id="iris" aria-hidden="true"><defs></defs></svg>
 <div id="label" aria-live="polite"></div>
-<header><img src="media/logo.png" alt="広島映写 HIROSHIMA EISHA"><div id="hr"><button id="snd" aria-pressed="true">音 オン</button><a href="tel:08056085473">080-5608-5473</a></div></header>
+<header><img src="media/logo.png" alt="広島映写 HIROSHIMA EISHA"><div id="hr"><button id="snd" aria-pressed="true">音 オン</button><a href="tel:08056085473" class="tl"><small>お電話でのご相談</small>080-5608-5473</a></div></header>
 <ul id="keys"></ul>
 <h1 class="sr">広島映写　映像制作・写真撮影</h1>
 <section id="card" hidden aria-label="くわしい内容"><button id="shut">閉じる</button><h2 id="ct"></h2><p class="k" id="ck"></p><p id="cp"></p><a class="btn" id="cl" target="_blank" rel="noopener"></a></section>
@@ -131,7 +133,7 @@ function tap(k,c,r,t){const s=data[k];if(!s){out[0]=out[1]=out[2]=.2;return}
  let f=0;if(s.n>1){const m=s.n*s.n,q=Math.floor(t*5)%(2*m-2);f=q<m?q:2*m-2-q}
  const o=(((f/s.n|0)*R+r)*s.w+(f%s.n)*C+c)*4;out[0]=s.d[o]/255;out[1]=s.d[o+1]/255;out[2]=s.d[o+2]/255}
 /* 映像と写真 */
-B.forEach((b,i)=>{if(!b.im)return;const e=document.createElement(b.v?'video':'img');if(b.v){e.muted=e.loop=e.playsInline=true;e.preload=i||touch?'metadata':'auto';const f=b.im==='jis'&&innerWidth<700?'jism':b.im;e.poster='media/'+f+'.jpg';e.src='media/'+f+'.mp4'}else{e.src='media/'+b.im+'.jpg';e.alt=''}e.className=b.fo?'fo':'m-'+b.f;if(b.f==='flash'||b.f==='lens'){const d=document.createElement('div');d.className='m-'+b.f;d.append(e);if(b.f==='lens')d.insertAdjacentHTML('beforeend','<i class="bl"></i>');else d.insertAdjacentHTML('beforeend',['お好み焼き 楽素太','高木デルタ化工','F.D.K.チャンネル','弥生チャンネル'].map((n,k)=>`<b style="--k:${k}"><i></i><span>${n}</span></b>`).join(''));d.play=()=>e.play();d.pause=()=>e.pause();b.el=d;pics.append(d)}else{b.el=e;pics.append(e)}});
+B.forEach((b,i)=>{if(!b.im)return;const e=document.createElement(b.v?'video':'img');if(b.v){e.muted=e.loop=e.playsInline=true;e.preload=i||touch?'metadata':'auto';if(b.im!=='jis'){e.poster='media/'+b.im+'.jpg';e.src='media/'+b.im+'.mp4'}}else{e.src='media/'+b.im+'.jpg';e.alt=''}e.className=b.fo?'fo':'m-'+b.f;if(b.f==='flash'||b.f==='lens'){const d=document.createElement('div');d.className='m-'+b.f;if(b.f==='lens'){d.append(e);d.insertAdjacentHTML('beforeend','<i class="bl"></i>')}else d.insertAdjacentHTML('beforeend',['お好み焼き 楽素太','高木デルタ化工','F.D.K.チャンネル','弥生チャンネル'].map((n,k)=>`<b style="--k:${k}"><video muted loop playsinline preload="metadata" src="media/${innerWidth<700?'m':'j'}${k}.mp4"></video><i></i><span>${n}</span></b>`).join(''));const vs=[...d.querySelectorAll('video')];vs.forEach(v=>v.muted=true);d.play=()=>Promise.all(vs.map(v=>v.play()));d.pause=()=>vs.forEach(v=>v.pause());b.el=d;pics.append(d)}else{b.el=e;pics.append(e)}});
 {const g=document.createElement('canvas');g.width=g.height=220;const x=g.getContext('2d'),d=x.createImageData(220,220);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0);$('grain').style.background=`url(${g.toDataURL()})`}
 /* 羽根 */
 const NS='http://www.w3.org/2000/svg';
@@ -257,6 +259,7 @@ function kasha(ctx,at,vol){const o=ctx.createGain();o.gain.value=vol;o.connect(c
  const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.setValueAtTime(190,at);l.frequency.exponentialRampToValueAtTime(70,at+.06);lg.gain.setValueAtTime(.5,at);lg.gain.exponentialRampToValueAtTime(.0001,at+.08);l.connect(lg).connect(o);l.start(at);l.stop(at+.09)}
 function shutter(v){if(!still.matches)shutT=now;if(auto||!snd||!ac0||ac0.state!=='running'||performance.now()-lastS<140)return;lastS=performance.now();kasha(ac0,ac0.currentTime+.005,v)}
 const wake=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac0)ac0=new A();if(ac0.state!=='running')return ac0.resume()};
+if(EM)window.snap=async()=>{await wake();lastS=0;shutter(.32)};
 addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);
 $('snd').onclick=async()=>{snd=!snd;$('snd').textContent=snd?'音 オン':'音 オフ';$('snd').setAttribute('aria-pressed',snd);if(snd){await wake();shutter(.3)}};
 const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
@@ -266,7 +269,7 @@ function pick(s,f){f=f||(typeof s==='number'?B[s].f:s?'iris':'grid');if(s===sel&
  B.forEach((q,i)=>{if(!q.el)return;q.el.classList.remove('on');clearTimeout(q.tm);if(q.v&&i!==s)q.el.pause()});
  if(b&&b.el){if(b.v&&!still.matches)b.el.play().catch(()=>{});b.tm=setTimeout(()=>{b.el.classList.add('on');st.classList.add('pp')},b.at?b.at*1000:b.fo?700:1200)}}
 async function show(i){if(!B[i].t){const w=wake();if(w)await w;if(sel===i){pick(null);void st.offsetWidth}pick(i);lastS=0;shutter(.34);return}const w=wake();pick(i);if(w)await w;lastS=0;shutter(.34);open=i;const b=B[i];st.classList.add('open');if(b.el){clearTimeout(b.tm);b.el.classList.add('on')}
- $('ct').textContent=b.t;$('ck').textContent=b.k;$('cp').textContent=b.p||'';if(b.w)$('cp').append(...b.w.map(([n,u])=>{const a=document.createElement('a');a.className='wk';a.href=YT+u;a.textContent=n;return a}));$('cl').hidden=!b.l;if(b.l){$('cl').textContent=b.l[0];$('cl').href=b.l[1];const h=b.l[1].split('#')[1];$('cl').target=EM&&h?'_self':'_blank';$('cl').onclick=EM&&h?e=>{e.preventDefault();hide();parent.location.hash='';parent.location.hash=h}:null}$('card').hidden=false;$('shut').focus({preventScroll:true});if(!still.matches)gl8=1}
+ $('ct').textContent=b.t;$('ck').textContent=b.k;$('cp').textContent=b.p||'';if(b.w)$('cp').append(...b.w.map(([n,u])=>{const a=document.createElement('a');a.className='wk';a.href=YT+u;a.textContent=n;return a}));$('cl').hidden=!b.l;if(b.l){$('cl').textContent=b.l[0];$('cl').href=b.l[1];const h=b.l[1].split('#')[1];$('cl').target=EM&&h?'_self':'_blank';$('cl').onclick=EM&&h?e=>{e.preventDefault();hide();parent.abGo?parent.abGo(h):parent.location.hash=h}:null}$('card').hidden=false;$('shut').focus({preventScroll:true});if(!still.matches)gl8=1}
 function hide(){open=-1;st.classList.remove('open');$('card').hidden=true;lastMove=performance.now()}
 $('shut').onclick=e=>{e.stopPropagation();hide()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)hide()});
