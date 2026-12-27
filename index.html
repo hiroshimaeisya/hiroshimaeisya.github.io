@@ -599,7 +599,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
   <div class="meta"><span class="scroll"><i></i>Scroll</span><span class="co">HIROSHIMA EISHA</span></div>
 </section>
 
-<!-- BLOG（中身は blog/index.html の新しい3本を自動で読み込む。毎朝の公開でここを直す必要はない） -->
+<!-- BLOG（中身は blog/index.html の一番新しい1本を自動で読み込む。毎朝の公開でここを直す必要はない） -->
 <section class="nb" id="blog">
   <div class="wrap">
     <div><p class="en">Blog</p><h2>最新のブログ</h2><a class="all" href="blog/">ブログの一覧を見る</a></div>
@@ -608,7 +608,7 @@ footer .totop{text-decoration:none;color:var(--gold-l)}
 </section>
 <script>
 fetch('blog/').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
-  const li=[...new DOMParser().parseFromString(t,'text/html').querySelectorAll('ul.list>li')].slice(0,3),ul=document.getElementById('nbList');
+  const li=[...new DOMParser().parseFromString(t,'text/html').querySelectorAll('ul.list>li')].slice(0,1),ul=document.getElementById('nbList');
   if(!li.length)return;
   ul.replaceChildren(...li.map(x=>{const n=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href='blog/'+x.querySelector('a').getAttribute('href');a.textContent=x.querySelector('a').textContent;p.textContent=x.querySelector('p')?.textContent||'';n.append(a,p);return n}));
 }).catch(()=>{});
