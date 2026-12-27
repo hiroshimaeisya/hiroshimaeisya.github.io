@@ -109,14 +109,14 @@ const SP={"work": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2Yz
 const EM=/[?&]embed/.test(location.search);if(EM)document.documentElement.classList.add('em');
 const HP='https://hiroshimaeisya.github.io/',YT='https://www.youtube.com/watch?v=';
 const B=[
-{n:'作品',f:'pic',im:'work',v:1,a:'#e39334',b:'#c9701f',t:'作品',k:'映像制作・写真撮影',l:['ほかの作品を見る',HP+'#works']},
-{n:'スチール',f:'burst',a:'#e39334',b:'#c9701f'},
-{n:'代表について',s:'本田 雅也',f:'pic',im:'honda',fo:1,a:'#e39334',b:'#c9701f',t:'代表　本田 雅也',k:'元陸上自衛隊 写真班長',p:'AIは道具。撮るのは、人。\n\nこれまで大きな予算がないとできなかった映像も、最新の技術を使いこなすことで、手の届く価格でお届けできます。\n\nただ、現場に足を運んで、自分の目で見たものを撮る。それは、自衛隊の約17年で変わらなかったことです。',l:['くわしく見る',HP+'#profile']},
-{n:'実績',f:'flash',im:'jis',v:1,at:.35,a:'#e39334',b:'#c9701f',t:'実績',k:'会社名を押すと映像が開きます',w:[['お好み焼き 楽素太（ラスタ）様','c1Hg5ubmuDw'],['高木デルタ化工株式会社 様','TQqvqIAo4L0'],['有限会社F.D.K. 様','t-nSRjJw2Sg'],['株式会社ウエカド 上角 弥生 様','x8vdoBYZHog'],['中野ルンビニ幼稚園 様','Ef2Y2H8QVos']]},
-{n:'料金',s:'月額と単発',f:'film',a:'#e39334',b:'#c9701f',t:'料金（税別）',k:'月額プランは6か月から',p:'単発の映像制作　150,000円から\nライト　月150,000円\nスタンダード　月200,000円\nプレミアム　月500,000円',l:['料金をくわしく見る',HP+'#price']},
-{n:'レンズ',f:'lens',im:'lens',v:1,at:.75,a:'#e39334',b:'#c9701f'},
-{n:'無料相談',s:'電話・メール',f:'wave',a:'#e39334',b:'#c9701f',t:'無料で相談する',k:'電話は平日 9:00〜17:00',p:'080-5608-5473\nhiroshimaeisya@gmail.com',l:['お問い合わせへ',HP+'#contact']},
-{n:'ファインダー',f:'finder',im:'find',v:1,at:.55,a:'#e39334',b:'#c9701f'}];
+{n:'作品',f:'pic',im:'work',v:1,a:'#e4d3b6',b:'#6b553a',t:'作品',k:'映像制作・写真撮影',l:['ほかの作品を見る',HP+'#works']},
+{n:'スチール',f:'burst',a:'#e4d3b6',b:'#6b553a'},
+{n:'代表について',s:'本田 雅也',f:'pic',im:'honda',fo:1,a:'#e4d3b6',b:'#6b553a',t:'代表　本田 雅也',k:'元陸上自衛隊 写真班長',p:'AIは道具。撮るのは、人。\n\nこれまで大きな予算がないとできなかった映像も、最新の技術を使いこなすことで、手の届く価格でお届けできます。\n\nただ、現場に足を運んで、自分の目で見たものを撮る。それは、自衛隊の約17年で変わらなかったことです。',l:['くわしく見る',HP+'#profile']},
+{n:'実績',f:'flash',im:'jis',v:1,at:.35,a:'#e4d3b6',b:'#6b553a',t:'実績',k:'会社名を押すと映像が開きます',w:[['お好み焼き 楽素太（ラスタ）様','c1Hg5ubmuDw'],['高木デルタ化工株式会社 様','TQqvqIAo4L0'],['有限会社F.D.K. 様','t-nSRjJw2Sg'],['株式会社ウエカド 上角 弥生 様','x8vdoBYZHog'],['中野ルンビニ幼稚園 様','Ef2Y2H8QVos']]},
+{n:'料金',s:'月額と単発',f:'film',a:'#e4d3b6',b:'#6b553a',t:'料金（税別）',k:'月額プランは6か月から',p:'単発の映像制作　150,000円から\nライト　月150,000円\nスタンダード　月200,000円\nプレミアム　月500,000円',l:['料金をくわしく見る',HP+'#price']},
+{n:'レンズ',f:'lens',im:'lens',v:1,at:.75,a:'#e4d3b6',b:'#6b553a'},
+{n:'無料相談',s:'電話・メール',f:'wave',a:'#e4d3b6',b:'#6b553a',t:'無料で相談する',k:'電話は平日 9:00〜17:00',p:'080-5608-5473\nhiroshimaeisya@gmail.com',l:['お問い合わせへ',HP+'#contact']},
+{n:'ファインダー',f:'finder',im:'find',v:1,at:.55,a:'#e4d3b6',b:'#6b553a'}];
 const isP=b=>!!(b&&b.im);
 const FI=['rasta','delta','fdk','yayoi','lumbini','honda'];
 const $=i=>document.getElementById(i),st=$('stage'),cv=$('gl'),svg=$('iris'),lab=$('label'),pics=$('pics');
@@ -126,7 +126,7 @@ const C=128,R=72,N=C*R,D=Math.PI/180,T0=-113*D;
 let W=1,H=1,cx=0,cy=0,rad=1,box=[0,0,1,1],mx=-999,my=-999,lx=-999,ly=-999,power=0,sel=null,open=-1,lastMove=-1e9,form='grid',gl8=0,born=0;
 const px=new Float32Array(N),py=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),buf=new Float32Array(N*7),rnd=new Float32Array(N).map(()=>Math.random());
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-const ca=hex('#efe8da'),ac=hex('#f0a548'),ad=hex('#c06a24');
+const ca=hex('#efe8da'),ac=hex('#e2cba6'),ad=hex('#a08662');
 /* 点に使う小さな絵 */
 const data={};
 for(const k in SP){const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);data[k]={w:i.width,n:Math.round(i.width/C),d:x.getImageData(0,0,i.width,i.height).data}};i.src=SP[k]}
@@ -139,7 +139,7 @@ B.forEach((b,i)=>{if(!b.im)return;const e=document.createElement(b.v?'video':'im
 {const g=document.createElement('canvas');g.width=g.height=220;const x=g.getContext('2d'),d=x.createImageData(220,220);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0);$('grain').style.background=`url(${g.toDataURL()})`}
 /* 羽根 */
 const NS='http://www.w3.org/2000/svg';
-B.forEach((b,i)=>{const g=document.createElementNS(NS,'linearGradient');g.id='bg'+i;g.innerHTML=`<stop offset="0" stop-color="${b.a}"/><stop offset="1" stop-color="${b.b}"/>`;svg.firstElementChild.append(g);
+B.forEach((b,i)=>{const g=document.createElementNS(NS,'linearGradient');g.id='bg'+i;g.innerHTML=`<stop offset="0" stop-color="${b.a}"/><stop offset=".45" stop-color="#b39a72"/><stop offset="1" stop-color="${b.b}"/>`;svg.firstElementChild.append(g);
  b.bg=document.createElementNS(NS,'linearGradient');b.bg.id='bd'+i;b.bg.setAttribute('gradientUnits','userSpaceOnUse');b.bg.innerHTML='<stop offset="0" stop-color="#fbf6ea" stop-opacity=".34"/><stop offset=".3" stop-color="#e9e3d6" stop-opacity=".17"/><stop offset="1" stop-color="#cfc9bd" stop-opacity=".05"/>';svg.firstElementChild.append(b.bg);b.base=document.createElementNS(NS,'path');b.base.style.cssText='stroke:#0f0e0d;stroke-width:1.5;fill:#0f0e0d;fill-opacity:1';svg.append(b.base);b.body=document.createElementNS(NS,'path');b.body.setAttribute('fill',`url(#bd${i})`);b.body.style.cssText='stroke:none;fill-opacity:1';svg.append(b.body);b.bo=0;
  b.path=document.createElementNS(NS,'path');b.path.setAttribute('fill',`url(#bg${i})`);svg.append(b.path);b.o=.62;b.lit=.1;
  const li=document.createElement('li'),k=document.createElement('button');k.textContent=b.n;k.onfocus=()=>{lastMove=performance.now()+4000;pick(i)};k.onclick=()=>show(i);li.append(k);$('keys').append(li)});
@@ -184,7 +184,7 @@ if(G2){const sh=(t,s)=>{const o=G2.createShader(t);G2.shaderSource(o,s);G2.compi
  void main(){float u=a.x/127.,w=a.y/71.;vec2 p=vec2(ce.x+(a.x-63.5)*g,r.y*.5+(a.y-35.5)*g);float v1=sin(u*7.5-t*.85+w*2.4),v2=sin(w*6.2+t*.62-u*3.1);p+=vec2(v2*.7,v1*.8+v2*.4)*g;
  float br=0.;for(int i=0;i<4;i++){vec2 e=(p-b[i].xy)/b[i].z;br+=b[i].w*exp(-dot(e,e)*1.5);}br=min(1.,br);
  float s=2.3+br*1.7,A=.52+.14*v1+br*.48;vec3 c=mix(vec3(.94,.91,.85),vec3(.95,.82,.59),min(1.,br*.85));
- vec2 q=m-p;float l=length(q);if(l<rd){float f=1.-l/rd,k=f*f*(3.-2.*f)*pw;p+=q*k*.62;s*=1.+k*1.1;c=mix(c,mix(vec3(.94,.65,.28),vec3(.75,.42,.14),min(1.,l/rd*1.5)),min(1.,k*1.7));A=min(1.,A+k*.7);}
+ vec2 q=m-p;float l=length(q);if(l<rd){float f=1.-l/rd,k=f*f*(3.-2.*f)*pw;p+=q*k*.62;s*=1.+k*1.1;c=mix(c,mix(vec3(.89,.80,.65),vec3(.63,.53,.38),min(1.,l/rd*1.5)),min(1.,k*1.7));A=min(1.,A+k*.7);}
  A*=clamp((length((p-ce)/z)-.42)*3.,.04,1.);
  gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);gl_PointSize=max(s*d,1.);v=vec4(c,A*al);}`));
  G2.attachShader(pr,sh(G2.FRAGMENT_SHADER,`precision mediump float;varying vec4 v;void main(){float a=smoothstep(.5,.3,length(gl_PointCoord-.5))*v.a;gl_FragColor=vec4(v.rgb*a,a*.55);}`));
