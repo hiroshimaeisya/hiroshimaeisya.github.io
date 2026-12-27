@@ -2,6 +2,7 @@
    番組ごとに別の動画を動かし始めると、最初の0.5秒ほど引っかかるので、1本にまとめてある。
    番組を変えるとき：all.mp4 を作り直し、PROG の開始秒を合わせる（ディゾルブ0.6秒も動画に焼き込み済み。最後は最初の番組へ溶けて戻る）。下の小さい画面は写真（押すとその番組へ飛ぶ） */
 (()=>{
+if(document.documentElement.classList.contains('top-b'))return; /* ABテストのB（絞りのトップ）では使わない */
 const PROG=[['rasta','ラスタのもっちくん',10.5],['delta','高木デルタ化工',2.5],['fdk','F.D.K.チャンネル',6.5]];
 const hero=document.getElementById('hero'),big=document.getElementById('wBig'),row=document.getElementById('wRow'),btn=document.getElementById('heroPause'),cap=document.getElementById('wCap');
 const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.poster='assets/top/all.jpg';v.src='assets/top/all.mp4';v.disablePictureInPicture=true;big.append(v);
